@@ -1,0 +1,455 @@
+{%- comment -%}
+  Marquee: a moving strip of words with shapes between them.
+  The movement is CSS only. The custom-marquee element in assets/custom.js runs the pause button.
+{%- endcomment -%}
+
+{%- liquid
+  # Repeat the words until one half is wider than a large screen, so the loop never shows a gap
+  assign estimated_width = 0
+  for block in section.blocks
+    assign block_width = block.settings.text.size | times: 26 | plus: 80
+    assign estimated_width = estimated_width | plus: block_width
+  endfor
+  assign repeats = 1
+  if estimated_width > 0
+    assign repeats = 3840.0 | divided_by: estimated_width | ceil | at_least: 1 | at_most: 30
+  endif
+
+  # Extra repeats make the strip longer, so scale the time to keep the same pace
+  assign duration = section.settings.speed | times: repeats | divided_by: 2.0
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- if section.blocks.size > 0 -%}
+  <custom-marquee class="nv-marquee section-{{ section.id }}-padding{% if section.settings.overlap_above %} nv-marquee--overlap{% endif %} {{ section.settings.custom_class | escape }}">
+    <div
+      class="nv-marquee__strip nv-marquee__strip--{{ section.settings.font }} color-{{ section.settings.color_scheme }} gradient"
+      style="--tilt: {{ section.settings.tilt }}deg; --speed: {{ duration }}s;{% if section.settings.word_color != blank %} --word-color: {{ section.settings.word_color }};{% endif %}"
+    >
+      <div class="nv-marquee__track{% if section.settings.reverse %} nv-marquee__track--reverse{% endif %}">
+        {%- for half in (1..2) -%}
+          {%- for repeat in (1..repeats) -%}
+            {%- liquid
+              assign is_first = false
+              if half == 1 and repeat == 1
+                assign is_first = true
+              endif
+            -%}
+            <ul class="nv-marquee__words" role="list"{% unless is_first %} aria-hidden="true"{% endunless %}>
+              {%- for block in section.blocks -%}
+                <li class="nv-marquee__word"{% if is_first %} {{ block.shopify_attributes }}{% endif %}>
+                  {%- if block.settings.text != blank -%}
+                    <span>{{ block.settings.text | escape }}</span>
+                  {%- endif -%}
+                  {%- if block.settings.shape != 'none' -%}
+                    {% render 'custom-shape', preset: block.settings.shape, css_class: 'nv-spin' %}
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="nv-marquee__toggle no-js-hidden"
+      data-pause-label="{{ 'custom.marquee.pause' | t }}"
+      data-play-label="{{ 'custom.marquee.play' | t }}"
+    >
+      {{- 'custom.marquee.pause' | t -}}
+    </button>
+  </custom-marquee>
+{%- endif -%}
+
+{% stylesheet %}
+  .nv-marquee {
+    position: relative;
+    z-index: 1;
+    display: block;
+    overflow-x: clip;
+  }
+
+  .nv-marquee--overlap {
+    margin-top: -26px;
+  }
+
+  .nv-marquee__strip {
+    margin-inline: -20px;
+    overflow: hidden;
+    color: var(--word-color, rgb(var(--color-foreground)));
+    transform: rotate(var(--tilt));
+  }
+
+  .nv-marquee__strip--display {
+    padding: 16px 0 10px;
+    font-family: var(--font-display);
+    font-size: clamp(34px, 4.6vw, 66px);
+    font-weight: 400;
+  }
+
+  .nv-marquee__strip--body {
+    padding: 14px 0;
+    font-family: var(--font-body);
+    font-size: clamp(30px, 4.2vw, 60px);
+    font-weight: 900;
+  }
+
+  .nv-marquee__track {
+    display: flex;
+    width: max-content;
+    animation: nv-marquee var(--speed) linear infinite;
+  }
+
+  .nv-marquee__track--reverse {
+    animation-direction: reverse;
+  }
+
+  .nv-marquee__words {
+    display: flex;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nv-marquee__word {
+    display: flex;
+    flex: none;
+    align-items: center;
+    letter-spacing: 0;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .nv-marquee__word span {
+    padding-inline: 20px;
+  }
+
+  .nv-marquee__word .nv-shape {
+    flex: none;
+    width: 0.8em;
+    height: 0.8em;
+  }
+
+  .nv-marquee.is-paused .nv-marquee__track,
+  .nv-marquee.is-paused .nv-spin {
+    animation-play-state: paused;
+  }
+
+  /* Shown only when reached with the keyboard */
+  .nv-marquee__toggle {
+    position: absolute;
+    top: 50%;
+    left: var(--gutter);
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+
+  .nv-marquee__toggle:focus-visible {
+    outline: 4px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-white);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @keyframes nv-marquee {
+    to { transform: translateX(-50%); }
+  }
+
+  @media (hover: hover) {
+    .nv-marquee__strip:hover .nv-marquee__track {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nv-marquee__track {
+      animation: none;
+    }
+
+    .nv-marquee__toggle {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Marquee",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "select",
+      "id": "font",
+      "label": "Font",
+      "options": [
+        {
+          "value": "display",
+          "label": "Chunky"
+        },
+        {
+          "value": "body",
+          "label": "Plain"
+        }
+      ],
+      "default": "display"
+    },
+    {
+      "type": "header",
+      "content": "Movement"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Seconds per loop",
+      "info": "A higher number moves more slowly.",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "unit": "s",
+      "default": 26
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse",
+      "label": "Move left to right",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Position"
+    },
+    {
+      "type": "range",
+      "id": "tilt",
+      "label": "Tilt",
+      "min": -3,
+      "max": 3,
+      "step": 0.5,
+      "unit": "°",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "overlap_above",
+      "label": "Overlap the section above",
+      "info": "Turn this on when the marquee sits under the hero.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-9"
+    },
+    {
+      "type": "color",
+      "id": "word_color",
+      "label": "Word colour",
+      "info": "Optional. If empty, the scheme's text colour is used."
+    },
+    {
+      "type": "header",
+      "content": "Padding on desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding on phones and tablets"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "word",
+      "name": "Word",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Cleanse"
+        },
+        {
+          "type": "select",
+          "id": "shape",
+          "label": "Shape after it",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "flower-white",
+              "label": "White flower"
+            },
+            {
+              "value": "flower-orange",
+              "label": "Orange flower"
+            },
+            {
+              "value": "flower-blue",
+              "label": "Blue flower"
+            },
+            {
+              "value": "flower-pink",
+              "label": "Pink flower"
+            },
+            {
+              "value": "flower-yellow",
+              "label": "Yellow flower"
+            },
+            {
+              "value": "drop-blue",
+              "label": "Blue drop"
+            },
+            {
+              "value": "drop-sky",
+              "label": "Sky drop"
+            },
+            {
+              "value": "drop-white",
+              "label": "White drop"
+            },
+            {
+              "value": "star-lime",
+              "label": "Lime star"
+            },
+            {
+              "value": "star-yellow",
+              "label": "Yellow star"
+            },
+            {
+              "value": "star-white",
+              "label": "White star"
+            },
+            {
+              "value": "star-orange",
+              "label": "Orange star"
+            },
+            {
+              "value": "smiley",
+              "label": "Smiley"
+            }
+          ],
+          "default": "flower-pink"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee",
+      "blocks": [
+        {
+          "type": "word",
+          "settings": {
+            "text": "Cleanse",
+            "shape": "flower-pink"
+          }
+        },
+        {
+          "type": "word",
+          "settings": {
+            "text": "Treat",
+            "shape": "flower-yellow"
+          }
+        },
+        {
+          "type": "word",
+          "settings": {
+            "text": "Moisturise",
+            "shape": "flower-orange"
+          }
+        },
+        {
+          "type": "word",
+          "settings": {
+            "text": "Dance a bit",
+            "shape": "flower-pink"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

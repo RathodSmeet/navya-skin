@@ -121,3 +121,24 @@ if (!customElements.get('custom-color-hero')) {
     }
   );
 }
+
+/* ===== custom-marquee ===== */
+if (!customElements.get('custom-marquee')) {
+  customElements.define(
+    'custom-marquee',
+    class CustomMarquee extends HTMLElement {
+      connectedCallback() {
+        this.toggle = this.querySelector('.nv-marquee__toggle');
+        this.onToggle = () => {
+          const paused = this.classList.toggle('is-paused');
+          this.toggle.textContent = paused ? this.toggle.dataset.playLabel : this.toggle.dataset.pauseLabel;
+        };
+        this.toggle?.addEventListener('click', this.onToggle);
+      }
+
+      disconnectedCallback() {
+        this.toggle?.removeEventListener('click', this.onToggle);
+      }
+    }
+  );
+}

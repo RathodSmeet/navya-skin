@@ -540,6 +540,10 @@
       "pause": "Pause the slideshow",
       "play": "Play the slideshow"
     },
+    "marquee": {
+      "pause": "Pause moving text",
+      "play": "Play moving text"
+    },
     "product_card": {
       "add": "Add +",
       "add_label": "Add {{ product }} to bag",
