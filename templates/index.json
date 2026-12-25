@@ -1,75 +1,181 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "color_hero": {
+      "type": "custom-color-hero",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "slide_dew": {
+          "type": "slide",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "product": "dew-serum",
+            "word": "dewy",
+            "word_size": 36,
+            "background_color": "#FF7BB5",
+            "word_color": "#FFC928",
+            "text_color": "#1E0A3C",
+            "shape_1": "flower-white",
+            "shape_2": "drop-blue",
+            "shape_3": "star-lime",
+            "shape_4": "flower-orange"
           }
         },
-        "button": {
-          "type": "buttons",
+        "slide_soft": {
+          "type": "slide",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "product": "soft-reset",
+            "word": "fresh",
+            "word_size": 36,
+            "background_color": "#4B3BFF",
+            "word_color": "#B7F34A",
+            "text_color": "#FFFFFF",
+            "shape_1": "flower-yellow",
+            "shape_2": "star-white",
+            "shape_3": "drop-sky",
+            "shape_4": "flower-pink"
+          }
+        },
+        "slide_barrier": {
+          "type": "slide",
+          "settings": {
+            "product": "barrier-cream",
+            "word": "comfy",
+            "word_size": 30,
+            "background_color": "#FFC928",
+            "word_color": "#FF5A1F",
+            "text_color": "#1E0A3C",
+            "shape_1": "flower-pink",
+            "shape_2": "star-white",
+            "shape_3": "flower-white",
+            "shape_4": "flower-blue"
+          }
+        },
+        "slide_cloud": {
+          "type": "slide",
+          "settings": {
+            "product": "cloud-gel",
+            "word": "fluffy",
+            "word_size": 32,
+            "background_color": "#6FD3FF",
+            "word_color": "#FFFFFF",
+            "text_color": "#1E0A3C",
+            "shape_1": "flower-orange",
+            "shape_2": "star-yellow",
+            "shape_3": "drop-blue",
+            "shape_4": "flower-pink"
+          }
+        },
+        "slide_oat": {
+          "type": "slide",
+          "settings": {
+            "product": "oat-milk-wash",
+            "word": "milky",
+            "word_size": 36,
+            "background_color": "#B7F34A",
+            "word_color": "#FF7BB5",
+            "text_color": "#1E0A3C",
+            "shape_1": "flower-blue",
+            "shape_2": "drop-white",
+            "shape_3": "star-orange",
+            "shape_4": "flower-white"
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "slide_dew",
+        "slide_soft",
+        "slide_barrier",
+        "slide_cloud",
+        "slide_oat"
       ],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "heading": "Skincare in a really good mood",
+        "heading_tag": "h2",
+        "button_label": "Shop the happy stuff",
+        "button_link": "shopify://collections/bestsellers",
+        "autoplay": true,
+        "speed": 4,
+        "color_scheme": "scheme-2",
+        "padding_top": 0,
+        "padding_bottom": 70,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 55,
+        "custom_class": ""
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "marquee": {
+      "type": "custom-marquee",
+      "blocks": {
+        "word_cleanse": {
+          "type": "word",
+          "settings": {
+            "text": "Cleanse",
+            "shape": "flower-pink"
+          }
+        },
+        "word_treat": {
+          "type": "word",
+          "settings": {
+            "text": "Treat",
+            "shape": "flower-yellow"
+          }
+        },
+        "word_moisturise": {
+          "type": "word",
+          "settings": {
+            "text": "Moisturise",
+            "shape": "flower-orange"
+          }
+        },
+        "word_dance": {
+          "type": "word",
+          "settings": {
+            "text": "Dance a bit",
+            "shape": "flower-pink"
+          }
+        }
+      },
+      "block_order": [
+        "word_cleanse",
+        "word_treat",
+        "word_moisturise",
+        "word_dance"
+      ],
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "font": "display",
+        "speed": 26,
+        "reverse": false,
+        "tilt": -1.5,
+        "overlap_above": true,
+        "color_scheme": "scheme-9",
+        "word_color": "#B7F34A",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "custom_class": ""
+      }
+    },
+    "shelf_slider": {
+      "type": "custom-shelf-slider",
+      "settings": {
+        "heading": "Shelf party",
+        "heading_tag": "h2",
+        "collection": "bestsellers",
+        "limit": 8,
+        "show_view_all": false,
+        "color_scheme": "scheme-5",
+        "show_scallop": true,
+        "scallop_color": "#FFFFFF",
+        "padding_top": 90,
+        "padding_bottom": 130,
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 70,
+        "custom_class": ""
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "color_hero",
+    "marquee",
+    "shelf_slider"
   ]
 }

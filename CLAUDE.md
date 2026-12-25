@@ -22,6 +22,12 @@ Never commit the store password, API tokens or customer data.
 
 A finished section is `built`. Only a QA run can move it to `passed` or `blocked`.
 
+## Commits need approval
+
+- Never commit or push without Smeet's yes for that commit. This includes fixes, docs and test files, and saving to the theme on Shopify, because that also creates a GitHub commit.
+- Only commit a section when it is fully developed and checked. One section, one commit, with its brief update included.
+- Before asking, show screenshots and list the files that will change.
+
 ## How a section gets built
 
 1. Read its entry in `docs/figma-brief.md` and look at the design.
@@ -30,6 +36,7 @@ A finished section is `built`. Only a QA run can move it to `passed` or `blocked
 4. Build it, loading only the skills it needs.
 5. Check it on the storefront at 1440px, 900px and 390px. Use every control once. No console errors.
 6. Mark it `built` in the brief, with any deviations.
+7. Show the result and ask for approval. Commit and push only after a yes.
 
 If step 5 can't be done, say so and leave the section marked `pending`.
 
@@ -48,7 +55,7 @@ If step 5 can't be done, say so and leave the section marked `pending`.
 - All our JavaScript goes in `assets/custom.js`, as guarded custom elements.
 - CSS source is in `css/`. `assets/application.css.liquid` is generated: never edit it.
 - Don't edit Dawn's own section, snippet or JS files. To change one, copy it to a `custom-` file. Allowed edits: `layout/theme.liquid` (load our CSS and JS), `config/`, `locales/`, and the heading rules in `assets/base.css`.
-- Don't write content into `templates/*.json` by hand. Add sections and content in the theme editor, then pull the result with `shopify theme pull`.
+- Don't write content into `templates/*.json` by hand. Add sections and content in the theme editor, then pull the result with `shopify theme pull`. Exception: Claude can prepare page content when Smeet approves it, after pulling the latest version.
 
 ## Decisions for this project
 
