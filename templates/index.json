@@ -88,7 +88,7 @@
       ],
       "settings": {
         "heading": "Skincare in a really good mood",
-        "heading_tag": "h2",
+        "heading_tag": "h1",
         "button_label": "Shop the happy stuff",
         "button_link": "shopify://collections/bestsellers",
         "autoplay": true,
@@ -154,6 +154,77 @@
         "custom_class": ""
       }
     },
+    "skin_moods": {
+      "type": "custom-skin-moods",
+      "blocks": {
+        "mood_thirsty": {
+          "type": "mood",
+          "settings": {
+            "character": "thirsty",
+            "title": "Thirsty",
+            "text": "Feels tight and dry by noon.",
+            "product": "barrier-cream",
+            "link_label": "",
+            "background_color": "#4B3BFF",
+            "text_color": "#FFFFFF"
+          }
+        },
+        "mood_shiny": {
+          "type": "mood",
+          "settings": {
+            "character": "shiny",
+            "title": "Shiny",
+            "text": "Glowing. A bit too much.",
+            "product": "cloud-gel",
+            "link_label": "",
+            "background_color": "#FF5A1F",
+            "text_color": "#1E0A3C"
+          }
+        },
+        "mood_sleepy": {
+          "type": "mood",
+          "settings": {
+            "character": "sleepy",
+            "title": "Sleepy",
+            "text": "Dull, flat, needs a wake-up.",
+            "product": "dew-serum",
+            "link_label": "",
+            "background_color": "#B7F34A",
+            "text_color": "#1E0A3C"
+          }
+        },
+        "mood_touchy": {
+          "type": "mood",
+          "settings": {
+            "character": "touchy",
+            "title": "Touchy",
+            "text": "Reacts to everything.",
+            "product": "soft-reset",
+            "link_label": "",
+            "background_color": "#FFC928",
+            "text_color": "#1E0A3C"
+          }
+        }
+      },
+      "block_order": [
+        "mood_thirsty",
+        "mood_shiny",
+        "mood_sleepy",
+        "mood_touchy"
+      ],
+      "settings": {
+        "heading": "How is your skin feeling?",
+        "heading_tag": "h2",
+        "heading_color": "#4B3BFF",
+        "color_scheme": "scheme-1",
+        "padding_top": 130,
+        "padding_bottom": 130,
+        "padding_top_mobile": 70,
+        "padding_bottom_mobile": 70,
+        "custom_class": "",
+        "anchor": "moods"
+      }
+    },
     "shelf_slider": {
       "type": "custom-shelf-slider",
       "settings": {
@@ -171,11 +242,161 @@
         "padding_bottom_mobile": 70,
         "custom_class": ""
       }
+    },
+    "ingredients": {
+      "type": "custom-ingredient-bubbles",
+      "settings": {
+        "heading": "Poke the good stuff",
+        "heading_tag": "h2",
+        "text": "Tap a bubble to meet what goes in the bottles.",
+        "ingredients": [
+          "aloe",
+          "niacinamide",
+          "oat",
+          "glycerin",
+          "ceramides"
+        ],
+        "anchor": "ingredients",
+        "heading_color": "#FF7BB5",
+        "color_scheme": "scheme-9",
+        "show_scallop": true,
+        "scallop_color": "#FF5A1F",
+        "padding_top": 90,
+        "padding_bottom": 130,
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 70
+      }
+    },
+    "squish": {
+      "type": "custom-squish-slider",
+      "settings": {
+        "heading": "Squish, rub, gone",
+        "heading_tag": "h2",
+        "text": "Drag the smiley to see Cloud Gel before and after you rub it in.",
+        "label_before": "Squished on",
+        "label_after": "Rubbed in",
+        "start": 55,
+        "color_scheme": "scheme-8",
+        "show_scallop": true,
+        "scallop_color": "#1E0A3C",
+        "padding_top": 90,
+        "padding_bottom": 130,
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 70
+      }
+    },
+    "marquee_facts": {
+      "type": "custom-marquee",
+      "blocks": {
+        "word_1": {
+          "type": "word",
+          "settings": {
+            "text": "No added fragrance",
+            "shape": "flower-blue"
+          }
+        },
+        "word_2": {
+          "type": "word",
+          "settings": {
+            "text": "Free shipping over ₹999",
+            "shape": "smiley"
+          }
+        },
+        "word_3": {
+          "type": "word",
+          "settings": {
+            "text": "Patch test first",
+            "shape": "flower-pink"
+          }
+        }
+      },
+      "block_order": [
+        "word_1",
+        "word_2",
+        "word_3"
+      ],
+      "settings": {
+        "font": "body",
+        "speed": 26,
+        "reverse": true,
+        "tilt": 0,
+        "overlap_above": false,
+        "color_scheme": "scheme-4",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "faq": {
+      "type": "custom-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "What order do they go in?",
+            "answer": "<p>Thinnest to thickest: cleanser, then serum, then gel or cream.</p>",
+            "background_color": "#FF7BB5",
+            "open": true
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is there added fragrance?",
+            "answer": "<p>Nope. None in the whole range.</p>",
+            "background_color": "#6FD3FF",
+            "open": false
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Should I patch test?",
+            "answer": "<p>Always. Try a little on your inner arm and wait a day before it goes on your face.</p>",
+            "background_color": "#B7F34A",
+            "open": false
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "What does shipping cost?",
+            "answer": "<p>Free over ₹999. Below that, the cost shows at checkout.</p>",
+            "background_color": "#C9A6FF",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4"
+      ],
+      "settings": {
+        "heading": "Ask away",
+        "heading_tag": "h2",
+        "show_smiley": true,
+        "output_schema": true,
+        "anchor": "faq",
+        "heading_color": "#FF5A1F",
+        "color_scheme": "scheme-1",
+        "padding_top": 130,
+        "padding_bottom": 130,
+        "padding_top_mobile": 70,
+        "padding_bottom_mobile": 70
+      }
     }
   },
   "order": [
     "color_hero",
     "marquee",
-    "shelf_slider"
+    "skin_moods",
+    "shelf_slider",
+    "ingredients",
+    "squish",
+    "marquee_facts",
+    "faq"
   ]
 }

@@ -25,10 +25,31 @@
   to { transform: none; }
 }
 
+@keyframes nv-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.08); }
+}
+
+@keyframes nv-jelly {
+  0%, 100% { border-radius: 58% 42% 48% 52% / 52% 56% 44% 48%; }
+  50% { border-radius: 44% 56% 58% 42% / 46% 42% 58% 54%; }
+}
+
+/* Controls that do nothing without JavaScript. Dawn 16 has no class for this any more. */
+@media (scripting: none) {
+  .no-js-hidden { display: none !important; }
+}
+
 .nv-bob { animation: nv-bob 5s ease-in-out infinite; }
 .nv-spin { animation: nv-spin 16s linear infinite; }
 .nv-wiggle { animation: nv-wiggle 2.6s ease-in-out infinite; }
 .nv-pop { animation: nv-pop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1); }
+
+.nv-blink { transform-box: fill-box; transform-origin: center; animation: nv-blink 4.2s infinite; }
+.nv-jelly { border-radius: 50%; animation: nv-jelly 6s ease-in-out infinite; }
+
+/* Inside an svg, turn each shape around its own centre */
+svg :is(.nv-bob, .nv-spin) { transform-box: fill-box; transform-origin: center; }
 
 @supports (animation-timeline: view()) {
   .nv-rise {
@@ -44,6 +65,8 @@
   .nv-wiggle,
   .nv-pop,
   .nv-rise,
+  .nv-blink,
+  .nv-jelly,
   .nv-button {
     animation: none;
     transition: none;

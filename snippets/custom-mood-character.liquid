@@ -1,0 +1,42 @@
+{% doc %}
+  One of the four skin mood characters. Decorative, so screen readers skip it.
+  The eyes carry the nv-mood-eyes class, so the section can make them blink.
+
+  @param {string} character - thirsty, shiny, sleepy or touchy
+  @param {string} [css_class] - Extra classes for the svg
+
+  @example
+  {% render 'custom-mood-character', character: 'thirsty' %}
+{% enddoc %}
+
+<svg class="nv-shape {{ css_class }}" viewBox="-6 -10 252 260" aria-hidden="true" focusable="false">
+  {%- case character -%}
+    {%- when 'shiny' -%}
+      <path fill="#FFC928" stroke="#FFC928" stroke-width="16" stroke-linejoin="round" d="M120 8L143.8 31.1L176 23L185.1 54.9L217 64L208.9 96.2L232 120L208.9 143.8L217 176L185.1 185.1L176 217L143.8 208.9L120 232L96.2 208.9L64 217L54.9 185.1L23 176L31.1 143.8L8 120L31.1 96.2L23 64L54.9 54.9L64 23L96.2 31.1Z"/>
+      <path fill="#1E0A3C" stroke="#1E0A3C" stroke-width="8" stroke-linejoin="round" d="M52 96H188M58 98Q60 136 86 136Q110 136 114 98M126 98Q130 136 154 136Q180 136 182 98"/>
+      <path fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" d="M72 106L88 122M142 106L158 122"/>
+      <path fill="none" stroke="#1E0A3C" stroke-width="8" stroke-linecap="round" d="M84 162Q120 196 156 162"/>
+    {%- when 'sleepy' -%}
+      <path fill="#C9A6FF" d="M40 190Q4 180 16 140Q14 100 56 98Q70 46 122 52Q170 48 184 96Q230 100 226 146Q234 188 196 192Z"/>
+      <path fill="none" stroke="#1E0A3C" stroke-width="8" stroke-linecap="round" d="M72 126Q88 142 104 126M138 126Q154 142 170 126"/>
+      <ellipse cx="121" cy="164" rx="13" ry="16" fill="#1E0A3C"/>
+      <text x="184" y="52" font-size="54" fill="#1E0A3C" style="font-family: var(--font-display);">z</text>
+      <text x="212" y="26" font-size="36" fill="#1E0A3C" style="font-family: var(--font-display);">z</text>
+    {%- when 'touchy' -%}
+      <path fill="#FF7BB5" stroke="#FF7BB5" stroke-width="12" stroke-linejoin="round" d="M120 6L136.5 47.9L169.5 17.3L166.1 62.1L209.1 48.9L186.7 87.9L231.1 94.6L194 120L231.1 145.4L186.7 152.1L209.1 191.1L166.1 177.9L169.5 222.7L136.5 192.1L120 234L103.5 192.1L70.5 222.7L73.9 177.9L30.9 191.1L53.3 152.1L8.9 145.4L46 120L8.9 94.6L53.3 87.9L30.9 48.9L73.9 62.1L70.5 17.3L103.5 47.9Z"/>
+      <g class="nv-mood-eyes">
+        <ellipse cx="94" cy="122" rx="11" ry="16" fill="#1E0A3C"/><circle cx="97" cy="116" r="4" fill="#FFFFFF"/>
+        <ellipse cx="146" cy="122" rx="11" ry="16" fill="#1E0A3C"/><circle cx="149" cy="116" r="4" fill="#FFFFFF"/>
+      </g>
+      <path fill="none" stroke="#1E0A3C" stroke-width="8" stroke-linecap="round" d="M74 92L104 82M166 92L136 82"/>
+      <path fill="none" stroke="#1E0A3C" stroke-width="8" stroke-linecap="round" d="M88 164q8 -12 16 0t16 0t16 0t16 0"/>
+    {%- else -%}
+      <path fill="#6FD3FF" d="M120 12C160 76 206 112 206 154a86 80 0 0 1 -172 0C34 112 80 76 120 12Z"/>
+      <g class="nv-mood-eyes">
+        <ellipse cx="92" cy="138" rx="11" ry="16" fill="#1E0A3C"/><circle cx="95" cy="132" r="4" fill="#FFFFFF"/>
+        <ellipse cx="148" cy="138" rx="11" ry="16" fill="#1E0A3C"/><circle cx="151" cy="132" r="4" fill="#FFFFFF"/>
+      </g>
+      <path fill="none" stroke="#1E0A3C" stroke-width="8" stroke-linecap="round" d="M96 186Q120 164 144 186"/>
+      <path fill="#FF7BB5" d="M112 177h20v18a10 10 0 0 1 -20 0Z"/>
+  {%- endcase -%}
+</svg>

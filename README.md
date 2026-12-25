@@ -2,7 +2,7 @@
 
 A colourful, animated Shopify store for a made-up skincare brand. This is a portfolio project, and nothing in the store is for sale.
 
-**Status:** in progress
+**Status:** built and tested locally, final store check to do
 
 ## Built with
 
@@ -13,6 +13,7 @@ A colourful, animated Shopify store for a made-up skincare brand. This is a port
 ## Where to look
 
 - [Project brief](docs/figma-brief.md): design tokens, section plans and progress
+- [QA report](docs/qa-report.md): what was tested, what was fixed and what is left
 - `sections/custom-*` and `snippets/custom-*`: the code written for this project. Everything else comes from Dawn
 
 ## Run it locally

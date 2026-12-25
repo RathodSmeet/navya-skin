@@ -1,14 +1,26 @@
 {
   "sections": {
-    "main": {
-      "type": "main-page",
+    "hero": {
+      "type": "custom-page-hero",
       "settings": {
-        "padding_top": 28,
-        "padding_bottom": 28
+        "heading_tag": "h1",
+        "show_breadcrumb": true,
+        "shape_1": "flower-pink",
+        "shape_2": "star-orange",
+        "color_scheme": "scheme-4",
+        "padding_top": 150,
+        "padding_bottom": 90,
+        "padding_top_mobile": 130,
+        "padding_bottom_mobile": 70
       }
+    },
+    "main": {
+      "type": "custom-page-content",
+      "settings": {}
     }
   },
   "order": [
+    "hero",
     "main"
   ]
 }

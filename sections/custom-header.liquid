@@ -1,0 +1,513 @@
+{%- comment -%}
+  Header: a floating white pill over the first section. The bag link keeps Dawn's cart-icon-bubble id,
+  so Dawn's cart drawer opens from it and keeps the number up to date.
+{%- endcomment -%}
+
+<link rel="stylesheet" href="{{ 'component-search.css' | asset_url }}" media="print" onload="this.media='all'">
+
+<custom-header class="nv-header">
+  <div class="nv-header__pill color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class | escape }}">
+    <div class="nv-header__row">
+      <a class="nv-header__logo" href="{{ routes.root_url }}" aria-label="{{ 'custom.header.home' | t: name: shop.name | escape }}">
+        {%- if settings.logo != blank -%}
+
+          {%- assign logo_sizes = settings.logo_width | append: 'px' -%}
+          {{ settings.logo | image_url: width: 400 | image_tag: width: settings.logo_width, height: nil, sizes: logo_sizes, loading: 'eager', alt: '' }}
+        {%- else -%}
+          {{- section.settings.logo_text | default: shop.name | escape -}}
+        {%- endif -%}
+      </a>
+
+      {%- if section.settings.menu != blank -%}
+        <nav class="nv-header__nav" aria-label="{{ 'custom.header.main_menu' | t }}">
+          <ul class="nv-header__links" role="list">
+            {%- for link in section.settings.menu.links -%}
+              <li>
+                {%- if link.links.size > 0 -%}
+                  <details class="nv-header__more">
+                    <summary class="nv-header__link">{{ link.title | escape }}</summary>
+                    <ul class="nv-header__sub" role="list">
+                      {%- for child in link.links -%}
+                        <li><a class="nv-header__link" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+                      {%- endfor -%}
+                    </ul>
+                  </details>
+                {%- else -%}
+                  <a class="nv-header__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      <div class="nv-header__actions">
+        {%- if section.settings.show_search -%}
+          {% render 'header-search', input_id: 'Search-In-Modal' %}
+        {%- endif -%}
+
+        {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
+          <shopify-account menu="{{ settings.customer_account_menu | default: 'customer-account-main-menu' }}" class="header__icon header__icon--account link nv-header__account">
+            <span slot="signed-out-avatar" class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+            <span slot="signed-out-avatar" class="visually-hidden">{{ 'customer.log_in' | t }}</span>
+          </shopify-account>
+        {%- endif -%}
+
+        {%- for block in section.blocks -%}
+          {% render block %}
+        {%- endfor -%}
+
+        <a href="{{ routes.cart_url }}" class="nv-header__bag" id="cart-icon-bubble">
+          <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
+          {%- if cart != empty -%}
+            <div class="cart-count-bubble">
+              {%- if cart.item_count < 100 -%}
+                <span aria-hidden="true">{{ cart.item_count }}</span>
+              {%- endif -%}
+              <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+            </div>
+          {%- endif -%}
+        </a>
+
+        {%- if section.settings.menu != blank -%}
+          <button type="button" class="nv-header__toggle no-js-hidden" aria-expanded="false" aria-controls="nv-mobile-menu" aria-label="{{ 'custom.header.menu' | t }}">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true" focusable="false">
+              <path class="nv-header__bar" d="M4 8H20"/><path class="nv-header__bar" d="M4 16H20"/>
+            </svg>
+          </button>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.settings.menu != blank -%}
+      <nav class="nv-header__mobile" id="nv-mobile-menu" aria-label="{{ 'custom.header.mobile_menu' | t }}">
+        <ul role="list">
+          {%- for link in section.settings.menu.links -%}
+            <li>
+              <a class="nv-header__big-link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+              {%- if link.links.size > 0 -%}
+                <ul class="nv-header__mobile-sub" role="list">
+                  {%- for child in link.links -%}
+                    <li><a class="nv-header__link" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+  </div>
+</custom-header>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    "url": {{ request.origin | json }}
+  }
+</script>
+
+{% stylesheet %}
+  .nv-header-section {
+    position: sticky;
+    top: 12px;
+    z-index: 20;
+    height: 0;
+  }
+
+  .nv-header {
+    display: block;
+    margin-inline: clamp(12px, 3vw, 44px);
+  }
+
+  .nv-header__pill {
+    position: relative;
+    max-width: 1800px;
+    margin-inline: auto;
+    padding: 8px 12px 8px 26px;
+    border-radius: 34px;
+  }
+
+  .nv-header__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .nv-header__logo {
+    padding-top: 4px;
+    color: var(--color-orange);
+    font-family: var(--font-display);
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: 0;
+    text-decoration: none;
+  }
+
+  .nv-header__logo img {
+    display: block;
+    height: auto;
+  }
+
+  .nv-header__nav {
+    display: none;
+  }
+
+  .nv-header ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nv-header__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 34px;
+  }
+
+  .nv-header__link {
+    display: block;
+    color: rgb(var(--color-foreground));
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 44px;
+    letter-spacing: 0;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .nv-header__link:hover,
+  .nv-header__link[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+
+  .nv-header__more {
+    position: relative;
+  }
+
+  .nv-header__more > summary::after {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin: 0 4px 3px 8px;
+    border: solid currentColor;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+  }
+
+  .nv-header__sub {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: -26px;
+    min-width: 220px;
+    padding: 14px 26px;
+    border-radius: 26px;
+    background: rgb(var(--color-background));
+  }
+
+  .nv-header ul.nv-header__sub {
+    padding: 14px 26px;
+  }
+
+  .nv-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nv-header__actions .header__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-pill);
+    color: rgb(var(--color-foreground));
+  }
+
+  .nv-header__bag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: var(--radius-pill);
+    background: var(--color-lime);
+    color: var(--color-ink);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.25s var(--ease-bounce);
+  }
+
+  /* Dawn refills this link with its own icon and hidden label. Hide the icon and show the label. */
+  .nv-header__bag > .svg-wrapper {
+    display: none;
+  }
+
+  .nv-header__bag > .visually-hidden {
+    position: static !important;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .nv-header__bag .cart-count-bubble {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .nv-header__bag:not(:has(.cart-count-bubble))::after {
+    content: '0';
+  }
+
+  .nv-header__toggle {
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-ink);
+    color: var(--color-white);
+    cursor: pointer;
+  }
+
+  .nv-header__bar {
+    transform-origin: 12px 12px;
+    transition: transform 0.25s;
+  }
+
+  .nv-header__toggle[aria-expanded='true'] .nv-header__bar:first-child {
+    transform: rotate(45deg) translateY(4px);
+  }
+
+  .nv-header__toggle[aria-expanded='true'] .nv-header__bar:last-child {
+    transform: rotate(-45deg) translateY(-4px);
+  }
+
+  .nv-header__mobile {
+    max-height: calc(100vh - 110px);
+    padding: 18px 0 14px;
+    overflow-y: auto;
+  }
+
+  @media (scripting: enabled) {
+    .nv-header:not(.is-open) .nv-header__mobile {
+      display: none;
+    }
+  }
+
+  .nv-header__big-link {
+    display: block;
+    padding: 3px 0;
+    color: rgb(var(--color-foreground));
+    font-family: var(--font-display);
+    font-size: 42px;
+    line-height: 1.15;
+    letter-spacing: 0;
+    text-decoration: none;
+  }
+
+  .nv-header :is(a, button, summary):focus-visible {
+    outline: 4px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 14px;
+    box-shadow: 0 0 0 3px var(--color-white);
+  }
+
+  .nv-header :is(.nv-header__bag, .nv-header__toggle, .header__icon):focus-visible {
+    border-radius: var(--radius-pill);
+  }
+
+  /* Search opens over the pill */
+  .nv-header .search-modal {
+    min-height: 0;
+    border: 0;
+    border-radius: 34px;
+  }
+
+  .nv-header details[open] .modal-overlay {
+    display: none;
+  }
+
+  .nv-header .search-modal__content {
+    padding: 0 8px 0 14px;
+  }
+
+  .nv-header .search-modal__form {
+    max-width: none;
+  }
+
+  .nv-header .search-modal__close-button {
+    position: static;
+    flex: none;
+  }
+
+  .nv-header .predictive-search {
+    max-height: min(70vh, 640px) !important;
+    margin-top: 14px;
+    border: 0;
+    border-radius: 26px;
+  }
+
+  @media (hover: hover) {
+    .nv-header__bag:hover {
+      transform: scale(1.06) rotate(-2deg);
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .nv-header__nav {
+      display: block;
+    }
+
+    .nv-header__toggle,
+    .nv-header .nv-header__mobile {
+      display: none;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .nv-header__pill {
+      padding-left: 20px;
+    }
+
+    .nv-header__row {
+      gap: 8px;
+    }
+
+    .nv-header__logo {
+      font-size: 34px;
+    }
+
+    .nv-header__actions {
+      gap: 2px;
+    }
+
+    .nv-header__actions .header__icon {
+      width: 44px;
+    }
+
+    .nv-header__bag {
+      margin-right: 4px;
+      padding: 0 16px;
+      font-size: 17px;
+    }
+  }
+
+  @media screen and (max-width: 374px) {
+    .nv-header {
+      margin-inline: 8px;
+    }
+
+    .nv-header__pill {
+      padding: 8px 8px 8px 14px;
+    }
+
+    .nv-header__logo {
+      font-size: 30px;
+    }
+
+    .nv-header__bag {
+      margin-right: 2px;
+      padding: 0 11px;
+    }
+
+    .nv-header__actions .header__icon {
+      width: 34px;
+    }
+
+    .nv-header__toggle {
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nv-header__bag,
+    .nv-header__bar {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Navya header",
+  "tag": "header",
+  "class": "section-header nv-header-section",
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "info": "Shows when no logo picture is set in Theme settings.",
+      "default": "navya"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show the account link",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Navya header"
+    }
+  ]
+}
+{% endschema %}

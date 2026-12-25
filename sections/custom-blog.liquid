@@ -1,0 +1,114 @@
+{%- comment -%}
+  Blog: a coloured card for each article.
+{%- endcomment -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="nv-blog color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_scallop %} nv-scallop{% endif %} {{ section.settings.custom_class | escape }}">
+  <div class="section-{{ section.id }}-padding">
+    <div class="nv-container">
+      {%- paginate blog.articles by 9 -%}
+        {%- if blog.articles_count == 0 -%}
+          <p class="nv-empty">{{ 'custom.blog.empty' | t }}</p>
+        {%- else -%}
+          <h2 class="visually-hidden">{{ 'custom.blog.articles' | t }}</h2>
+          <ul class="nv-grid" role="list">
+            {%- for article in blog.articles -%}
+              {%- assign date = article.published_at | time_tag: format: 'date' -%}
+              <li>
+                {% render 'custom-text-card', title: article.title, url: article.url, text: article.excerpt_or_content, index: forloop.index0, note: date, image: article.image %}
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- if paginate.pages > 1 -%}
+            {% render 'pagination', paginate: paginate %}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endpaginate -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Blog",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": [
+      "blog"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Padding on desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 130
+    },
+    {
+      "type": "header",
+      "content": "Padding on phones and tablets"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 70
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS class"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,77 @@
+{
+  "sections": {
+    "hero": {
+      "type": "custom-page-hero",
+      "settings": {
+        "heading_tag": "h1",
+        "show_breadcrumb": true,
+        "shape_1": "flower-yellow",
+        "shape_2": "star-white",
+        "color_scheme": "scheme-5",
+        "padding_top": 150,
+        "padding_bottom": 90,
+        "padding_top_mobile": 130,
+        "padding_bottom_mobile": 70,
+        "heading": "A shop that isn't one"
+      }
+    },
+    "marquee": {
+      "type": "custom-marquee",
+      "blocks": {
+        "word_1": {
+          "type": "word",
+          "settings": {
+            "text": "Concept store",
+            "shape": "smiley"
+          }
+        },
+        "word_2": {
+          "type": "word",
+          "settings": {
+            "text": "Built on Dawn",
+            "shape": "flower-pink"
+          }
+        },
+        "word_3": {
+          "type": "word",
+          "settings": {
+            "text": "Nothing for sale",
+            "shape": "star-lime"
+          }
+        }
+      },
+      "block_order": [
+        "word_1",
+        "word_2",
+        "word_3"
+      ],
+      "settings": {
+        "font": "display",
+        "color_scheme": "scheme-9",
+        "word_color": "#B7F34A",
+        "tilt": 0,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "main": {
+      "type": "custom-page-content",
+      "settings": {}
+    },
+    "shelf": {
+      "type": "custom-shelf-slider",
+      "settings": {
+        "heading": "Meet the shelf",
+        "collection": "bestsellers"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "main",
+    "shelf"
+  ]
+}

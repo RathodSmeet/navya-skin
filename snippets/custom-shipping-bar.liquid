@@ -1,0 +1,35 @@
+{% doc %}
+  Shows how far the cart is from free shipping. The amount comes from Theme settings > Navya Skin.
+  Hidden for an empty cart, and in other currencies, because the amount is in the store's own currency.
+
+  @example
+  {% render 'custom-shipping-bar' %}
+{% enddoc %}
+
+{%- liquid
+  assign goal = settings.free_shipping_amount | default: 0 | times: 100
+  assign show_bar = false
+  if goal > 0 and cart.item_count > 0
+    if cart.currency.iso_code == shop.currency
+      assign show_bar = true
+    endif
+  endif
+-%}
+
+{%- if show_bar -%}
+  {%- liquid
+    assign missing = goal | minus: cart.total_price
+    assign percent = cart.total_price | times: 100 | divided_by: goal | at_most: 100
+    assign missing_money = missing | money
+  -%}
+  <div class="nv-shipping">
+    <p class="nv-shipping__text" role="status">
+      {%- if missing > 0 -%}
+        {{ 'custom.cart.missing' | t: amount: missing_money }}
+      {%- else -%}
+        {{ 'custom.cart.free' | t }}
+      {%- endif -%}
+    </p>
+    <div class="nv-shipping__track" aria-hidden="true"><div class="nv-shipping__fill" style="width: {{ percent }}%;">&#8203;</div></div>
+  </div>
+{%- endif -%}

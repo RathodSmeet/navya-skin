@@ -1,0 +1,1060 @@
+{%- comment -%}
+  Product stage: gallery on the left, buying details on the right.
+  Dawn's product-info, variant-selects and product-form elements handle sizes, prices and adding to the bag.
+  The custom-product-stage element in assets/custom.js runs the gallery, the confetti and the sticky bar.
+{%- endcomment -%}
+
+<script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign fields = product.metafields.custom
+  assign variant = product.selected_or_first_available_variant
+  assign form_id = 'product-form-' | append: section.id
+  assign card_color = fields.card_color.value | default: '#FF7BB5'
+  assign flower_color = fields.flower_color.value | default: '#FFFFFF'
+  assign section_colors = section.settings.stage_color_1 | append: ',' | append: section.settings.stage_color_2 | append: ',' | append: section.settings.stage_color_3 | split: ','
+  assign stage_background = section.settings.color_scheme.settings.background | append: '' | downcase
+  assign card_color_text = card_color | append: '' | downcase
+  if stage_background == card_color_text
+    assign card_color = flower_color
+    assign flower_color = fields.card_color.value
+  endif
+  assign flower_center = '#FFC928'
+  assign flower_text = flower_color | append: '' | downcase
+  if flower_text == '#ffc928'
+    assign flower_center = card_color
+  endif
+  assign show_drop = false
+  assign show_plant = false
+  if product.media.size < 2
+    assign show_drop = section.settings.show_drop
+    for item in fields.ingredients.value
+      if item.system.handle == 'aloe'
+        assign show_plant = section.settings.show_plant
+      endif
+    endfor
+  endif
+  assign home_collection = collection
+  if home_collection == blank
+    for option in product.collections
+      if option.handle != 'bestsellers' and option.handle != 'frontpage'
+        assign home_collection = option
+        break
+      endif
+    endfor
+  endif
+  assign view = 0
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+<custom-product-stage class="nv-stage nv-under-header color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_scallop %} nv-scallop{% endif %} {{ section.settings.custom_class | escape }}">
+  <product-info
+    id="MainProduct-{{ section.id }}"
+    class="nv-stage__product section-{{ section.id }}-padding"
+    data-section="{{ section.id }}"
+    data-product-id="{{ product.id }}"
+    data-update-url="true"
+    data-url="{{ product.url }}"
+  >
+    <div class="nv-container nv-stage__grid">
+      <div class="nv-stage__gallery">
+        <div class="nv-stage__frame">
+          {%- for media in product.media -%}
+            {%- assign view = view | plus: 1 -%}
+            {%- assign view_color = card_color -%}
+            {%- unless forloop.first -%}
+              {%- assign color_index = forloop.index0 | modulo: 3 -%}
+              {%- assign view_color = section_colors[color_index] -%}
+            {%- endunless -%}
+            <div
+              class="nv-stage__view{% if view == 1 %} is-active{% endif %}"
+              id="view-{{ section.id }}-{{ view }}"
+              data-media-id="{{ media.id }}"
+              style="background: {{ view_color }};"
+            >
+              {%- liquid
+                assign shape_set = forloop.index0 | modulo: 3
+                assign preset_1 = 'flower-yellow'
+                assign preset_2 = 'flower-pink'
+                assign preset_3 = 'star-lime'
+                if shape_set == 0
+                  assign preset_2 = 'flower-yellow'
+                elsif shape_set == 1
+                  assign preset_1 = 'flower-orange'
+                  assign preset_2 = 'flower-blue'
+                  assign preset_3 = 'star-white'
+                endif
+              -%}
+              <span class="nv-stage__shape nv-stage__shape--1">
+                {%- if view == 1 -%}
+                  {% render 'custom-shape', shape: 'flower', color: flower_color, center_color: flower_center, css_class: 'nv-spin' %}
+                {%- else -%}
+                  {% render 'custom-shape', preset: preset_1, css_class: 'nv-spin' %}
+                {%- endif -%}
+              </span>
+              <span class="nv-stage__shape nv-stage__shape--2">{% render 'custom-shape', preset: preset_2, css_class: 'nv-bob' %}</span>
+              <span class="nv-stage__shape nv-stage__shape--3">{% render 'custom-shape', preset: preset_3, css_class: 'nv-wiggle' %}</span>
+              <div class="nv-stage__media">
+                {%- if media.media_type == 'image' -%}
+                  {%- liquid
+                    assign loading = 'lazy'
+                    assign priority = 'auto'
+                    if view == 1
+                      assign loading = 'eager'
+                      assign priority = 'high'
+                    endif
+                    assign media_alt = media.alt | default: product.title
+                  -%}
+                  {{
+                    media
+                    | image_url: width: 1400
+                    | image_tag: loading: loading, fetchpriority: priority, sizes: '(min-width: 990px) 420px, 60vw', widths: '300, 450, 600, 900, 1200, 1400', alt: media_alt, class: 'nv-stage__image'
+                  }}
+                {%- else -%}
+                  {{ media | media_tag: image_size: '1000x', controls: true, class: 'nv-stage__video' }}
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+
+          {%- if show_drop -%}
+            {%- assign view = view | plus: 1 -%}
+            <div class="nv-stage__view" id="view-{{ section.id }}-{{ view }}" style="background: var(--color-sky);">
+              <span class="nv-stage__shape nv-stage__shape--1">{% render 'custom-shape', preset: 'flower-orange', css_class: 'nv-spin' %}</span>
+              <span class="nv-stage__shape nv-stage__shape--2">{% render 'custom-shape', preset: 'flower-blue', css_class: 'nv-bob' %}</span>
+              <span class="nv-stage__shape nv-stage__shape--3">{% render 'custom-shape', preset: 'star-white', css_class: 'nv-wiggle' %}</span>
+              {%- assign art_label = 'custom.product.drop' | t -%}
+              <div class="nv-stage__media">{% render 'custom-illustration', name: 'drop', label: art_label, css_class: 'nv-stage__art' %}</div>
+            </div>
+          {%- endif -%}
+
+          {%- if show_plant -%}
+            {%- assign view = view | plus: 1 -%}
+            <div class="nv-stage__view" id="view-{{ section.id }}-{{ view }}" style="background: var(--color-blue);">
+              <span class="nv-stage__shape nv-stage__shape--1">{% render 'custom-shape', preset: 'flower-yellow', css_class: 'nv-spin' %}</span>
+              <span class="nv-stage__shape nv-stage__shape--2">{% render 'custom-shape', preset: 'flower-pink', css_class: 'nv-bob' %}</span>
+              <span class="nv-stage__shape nv-stage__shape--3">{% render 'custom-shape', preset: 'star-lime', css_class: 'nv-wiggle' %}</span>
+              {%- assign art_label = 'custom.product.plant' | t -%}
+              <div class="nv-stage__media">{% render 'custom-illustration', name: 'plant', label: art_label, css_class: 'nv-stage__art' %}</div>
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.badge_text != blank -%}
+            <div class="nv-stage__badge" aria-hidden="true">
+              <svg class="nv-spin" viewBox="0 0 200 200" focusable="false">
+                <path d="M100 2L116.8 15.7L137.5 9.5L147.8 28.5L169.3 30.7L171.5 52.2L190.5 62.5L184.3 83.2L198 100L184.3 116.8L190.5 137.5L171.5 147.8L169.3 169.3L147.8 171.5L137.5 190.5L116.8 184.3L100 198L83.2 184.3L62.5 190.5L52.2 171.5L30.7 169.3L28.5 147.8L9.5 137.5L15.7 116.8L2 100L15.7 83.2L9.5 62.5L28.5 52.2L30.7 30.7L52.2 28.5L62.5 9.5L83.2 15.7Z" fill="#B7F34A"/>
+                <path id="badge-ring-{{ section.id }}" d="M100 100m-62 0a62 62 0 1 1 124 0a62 62 0 1 1-124 0" fill="none"/>
+                <text font-size="37" fill="#1E0A3C" style="font-family: var(--font-display);"><textPath href="#badge-ring-{{ section.id }}" textLength="376">{{ section.settings.badge_text | escape }} </textPath></text>
+              </svg>
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- if view > 1 -%}
+          <div class="nv-stage__thumbs no-js-hidden" role="group" aria-label="{{ 'custom.product.pictures' | t }}">
+            {%- assign thumb = 0 -%}
+            {%- for media in product.media -%}
+              {%- assign thumb = thumb | plus: 1 -%}
+              {%- assign view_color = card_color -%}
+              {%- unless forloop.first -%}
+                {%- assign color_index = forloop.index0 | modulo: 3 -%}
+                {%- assign view_color = section_colors[color_index] -%}
+              {%- endunless -%}
+              <button type="button" class="nv-stage__thumb" aria-controls="view-{{ section.id }}-{{ thumb }}" aria-pressed="{% if thumb == 1 %}true{% else %}false{% endif %}" aria-label="{{ 'custom.product.show_picture' | t: number: thumb }}" style="background: {{ view_color }};">
+                {{ media.preview_image | image_url: width: 180 | image_tag: loading: 'lazy', sizes: '68px', widths: '68, 136, 180', alt: '' }}
+              </button>
+            {%- endfor -%}
+            {%- if show_drop -%}
+              {%- assign thumb = thumb | plus: 1 -%}
+              <button type="button" class="nv-stage__thumb" aria-controls="view-{{ section.id }}-{{ thumb }}" aria-pressed="false" aria-label="{{ 'custom.product.show_picture' | t: number: thumb }}" style="background: var(--color-sky);">{% render 'custom-illustration', name: 'drop' %}</button>
+            {%- endif -%}
+            {%- if show_plant -%}
+              {%- assign thumb = thumb | plus: 1 -%}
+              <button type="button" class="nv-stage__thumb" aria-controls="view-{{ section.id }}-{{ thumb }}" aria-pressed="false" aria-label="{{ 'custom.product.show_picture' | t: number: thumb }}" style="background: var(--color-blue);">{% render 'custom-illustration', name: 'plant' %}</button>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="nv-stage__info">
+        <nav class="nv-breadcrumb" aria-label="{{ 'custom.general.breadcrumb' | t }}">
+          <a href="{{ routes.root_url }}">{{ 'custom.general.home' | t }}</a> /
+          {% if home_collection != blank %}<a href="{{ home_collection.url }}">{{ home_collection.title | escape }}</a> /{% endif %}
+          <span aria-current="page">{{ product.title | escape }}</span>
+        </nav>
+        <h1 class="nv-stage__title">{{ product.title | escape }}</h1>
+
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+            {%- when 'description' -%}
+              {%- if product.description != blank -%}
+                <div class="nv-stage__description" {{ block.shopify_attributes }}>{{ product.description }}</div>
+              {%- endif -%}
+            {%- when 'chips' -%}
+              {%- assign skin_types = fields.skin_type.value | join: ', ' -%}
+              {%- if fields.benefits.value.size > 0 or skin_types != blank -%}
+                <ul class="nv-stage__chips" role="list" {{ block.shopify_attributes }}>
+                  {%- for benefit in fields.benefits.value -%}
+                    <li>{{ benefit | escape }}</li>
+                  {%- endfor -%}
+                  {%- if skin_types contains 'skin' -%}
+                    <li>{{ skin_types | escape }}</li>
+                  {%- elsif skin_types != blank -%}
+                    <li>{{ 'custom.product.skin' | t: types: skin_types }}</li>
+                  {%- endif -%}
+                </ul>
+              {%- endif -%}
+            {%- when 'price' -%}
+              <div class="nv-stage__price" id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
+                {%- if variant.compare_at_price > variant.price -%}
+                  <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+                {%- endif -%}
+                <span class="nv-stage__amount">{{ variant.price | money }}</span>
+                {%- if variant.compare_at_price > variant.price -%}
+                  <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+                  <s class="nv-stage__compare">{{ variant.compare_at_price | money }}</s>
+                {%- endif -%}
+                {%- if variant.unit_price_measurement -%}
+                  <span class="nv-stage__unit">{% render 'unit-price', item: variant %}</span>
+                {%- endif -%}
+              </div>
+            {%- when 'variant_picker' -%}
+              {% render 'product-variant-picker', product: product, block: block, product_form_id: form_id %}
+            {%- when 'buy_buttons' -%}
+              <product-form class="nv-stage__form" data-hide-errors="false" {{ block.shopify_attributes }}>
+                <div class="product-form__error-message-wrapper nv-stage__error" role="alert" hidden>
+                  <span class="product-form__error-message"></span>
+                </div>
+                {%- form 'product', product, id: form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                  <input type="hidden" name="id" value="{{ variant.id }}" {% if variant.available == false %}disabled{% endif %} class="product-variant-id">
+                  <div class="nv-stage__buy">
+                    <quantity-input class="nv-stage__quantity">
+                      <button class="quantity__button no-js-hidden" name="minus" type="button" aria-label="{{ 'custom.product.fewer' | t: product: product.title | escape }}">−</button>
+                      <input type="number" name="quantity" id="quantity-{{ section.id }}" value="1" min="1" step="1" aria-label="{{ 'custom.product.quantity' | t }}">
+                      <button class="quantity__button no-js-hidden" name="plus" type="button" aria-label="{{ 'custom.product.more' | t: product: product.title | escape }}">+</button>
+                    </quantity-input>
+                    <div class="nv-stage__cta">
+                      <button
+                        id="ProductSubmitButton-{{ section.id }}"
+                        type="submit"
+                        name="add"
+                        class="nv-button nv-stage__add"
+                        data-added="{{ 'custom.product.added' | t }}"
+                        {% if variant.available == false %}disabled{% endif %}
+                      >
+                        <span>
+                          {%- if variant.available -%}
+                            {{- 'products.product.add_to_cart' | t -}}
+                          {%- else -%}
+                            {{- 'products.product.sold_out' | t -}}
+                          {%- endif -%}
+                        </span>
+                        {%- render 'loading-spinner' -%}
+                      </button>
+                    </div>
+                  </div>
+                  {%- if block.settings.show_dynamic_checkout -%}
+                    {{ form | payment_button }}
+                  {%- endif -%}
+                {%- endform -%}
+              </product-form>
+            {%- when 'accordion' -%}
+              {%- liquid
+                assign accordion_text = block.settings.content
+                if block.settings.source == 'ingredients'
+                  assign accordion_text = fields.full_ingredients.value | escape | newline_to_br
+                endif
+              -%}
+              {%- if accordion_text != blank and block.settings.heading != blank -%}
+                <details class="nv-stage__details" {{ block.shopify_attributes }}>
+                  <summary>{{ block.settings.heading | escape }}</summary>
+                  <div class="nv-stage__details-text">{{ accordion_text }}</div>
+                </details>
+              {%- endif -%}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </product-info>
+
+  {%- if section.settings.show_sticky_bar -%}
+    <div class="nv-stage__bar" inert>
+      <p class="nv-stage__bar-text">
+        <strong>{{ product.title | escape }}</strong>
+        <span>
+          {%- unless product.has_only_default_variant -%}<span data-bar-option>{{ variant.title | escape }}</span>, {% endunless -%}
+          <span data-bar-price>{{ variant.price | money }}</span>
+        </span>
+      </p>
+      <button type="submit" form="{{ form_id }}" class="nv-button nv-stage__bar-button" {% if variant.available == false %}disabled{% endif %}>
+        {%- if variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+      </button>
+    </div>
+  {%- endif -%}
+</custom-product-stage>
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
+{% stylesheet %}
+  .nv-stage,
+  .nv-stage__product {
+    display: block;
+  }
+
+  .nv-stage__grid {
+    display: grid;
+    gap: clamp(28px, 4vw, 60px);
+  }
+
+  .nv-stage__gallery,
+  .nv-stage__info {
+    min-width: 0;
+  }
+
+  .nv-stage__info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nv-stage__frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 56px;
+  }
+
+  .nv-stage__view {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nv-stage__view.is-active {
+    display: flex;
+  }
+
+  .nv-stage__shape,
+  .nv-stage__media {
+    translate: calc(var(--pointer-x, 0) * var(--depth)) calc(var(--pointer-y, 0) * var(--depth));
+    transition: translate 0.35s ease-out;
+  }
+
+  .nv-stage__shape {
+    position: absolute;
+    display: block;
+  }
+
+  .nv-stage__shape--1 { --depth: 40px; top: 9%; left: 5%; width: 25%; }
+  .nv-stage__shape--2 { --depth: -34px; right: 5%; bottom: 8%; width: 30%; }
+  .nv-stage__shape--3 { --depth: 60px; bottom: 14%; left: 9%; width: 14%; }
+
+  .nv-stage__media {
+    --depth: 16px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 74%;
+    height: 84%;
+  }
+
+  .nv-stage__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .nv-stage__view:first-child .nv-stage__image {
+    transform: rotate(7deg);
+  }
+
+  .nv-stage__video {
+    width: 100%;
+    height: 100%;
+  }
+
+  .nv-stage__art {
+    width: auto;
+    max-width: 70%;
+    height: 100%;
+  }
+
+  .nv-stage__badge {
+    position: absolute;
+    top: 3%;
+    right: 3%;
+    width: 25%;
+  }
+
+  .nv-stage__badge svg {
+    display: block;
+    width: 100%;
+  }
+
+  .nv-stage__thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .nv-stage__thumb {
+    width: 96px;
+    height: 96px;
+    padding: 8px;
+    border: 6px solid transparent;
+    border-radius: 30px;
+    background-clip: border-box;
+    cursor: pointer;
+  }
+
+  .nv-stage__thumb[aria-pressed='true'] {
+    border-color: var(--color-ink);
+  }
+
+  .nv-stage__thumb :is(img, svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .nv-stage__title {
+    margin: 0;
+    color: rgb(var(--color-foreground));
+    font-family: var(--font-display);
+    font-size: clamp(56px, 21.5vw, 84px);
+    line-height: 0.78;
+    letter-spacing: 0;
+    word-break: normal;
+  }
+
+  .nv-stage__description {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: rgb(var(--color-foreground));
+  }
+
+  .nv-stage__description p {
+    margin: 0;
+  }
+
+  .nv-stage__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nv-stage__chips li {
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    background: var(--color-sky);
+    color: var(--color-ink);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  .nv-stage__chips li:nth-child(3n + 2) { background: var(--color-pink); }
+  .nv-stage__chips li:nth-child(3n) { background: var(--color-lime); }
+
+  .nv-stage__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    color: rgb(var(--color-foreground));
+  }
+
+  .nv-stage__amount {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  .nv-stage__compare {
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  .nv-stage variant-selects {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .nv-stage .product-form__input--pill {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .nv-stage .product-form__input--pill legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .nv-stage .product-form__input--pill input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .nv-stage .product-form__input--pill label {
+    display: flex;
+    flex: 1 1 120px;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    margin: 0;
+    padding: 6px 18px;
+    border: 4px solid var(--color-ink);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-ink);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: transform 0.25s var(--ease-bounce);
+  }
+
+  .nv-stage .product-form__input--pill input:checked + label {
+    background: var(--color-white);
+  }
+
+  .nv-stage .product-form__input--pill input.disabled + label {
+    text-decoration: line-through;
+  }
+
+  .nv-stage .product-form__input--pill input:not(.disabled) + label .label-unavailable {
+    display: none;
+  }
+
+  .nv-stage .product-form__input--pill input:focus-visible + label {
+    outline: 4px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+
+  .nv-stage__form {
+    display: block;
+  }
+
+  .nv-stage__error {
+    margin-bottom: 12px;
+    padding: 12px 20px;
+    border-radius: 20px;
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  .nv-stage__error[hidden] {
+    display: none;
+  }
+
+  .nv-stage__buy {
+    display: flex;
+    gap: 10px;
+  }
+
+  .nv-stage__quantity {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 64px;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+  }
+
+  .nv-stage__quantity input {
+    width: 30px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-ink);
+    font: 800 20px/1 var(--font-body);
+    letter-spacing: 0;
+    text-align: center;
+    appearance: textfield;
+  }
+
+  .nv-stage__quantity input::-webkit-inner-spin-button {
+    appearance: none;
+  }
+
+  .nv-stage__quantity button {
+    width: 52px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--color-ink);
+    font: 800 28px/1 var(--font-body);
+    cursor: pointer;
+  }
+
+  .nv-stage__quantity button.disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .nv-stage__cta {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .nv-stage__add {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 64px;
+    padding-inline: 16px;
+    font-size: 22px;
+    font-weight: 900;
+    transition: background-color 0.3s, color 0.3s, transform 0.25s var(--ease-bounce);
+  }
+
+  .nv-stage__add.is-added {
+    background: var(--color-lime);
+    color: var(--color-ink);
+    opacity: 1;
+  }
+
+  .nv-stage__add.loading > span {
+    visibility: hidden;
+  }
+
+  .nv-stage__add .loading__spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    transform: translate(-50%, -50%);
+  }
+
+  .nv-stage__add .loading__spinner .path {
+    stroke: currentColor;
+  }
+
+  .nv-confetti {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none;
+    animation: nv-fly 0.95s ease-out;
+  }
+
+  .nv-confetti:nth-of-type(odd) {
+    border-radius: 50%;
+  }
+
+  @keyframes nv-fly {
+    from { transform: none; opacity: 1; }
+    to { transform: translate(var(--fly-x), var(--fly-y)) rotate(320deg) scale(0.4); opacity: 0; }
+  }
+
+  .nv-stage__details {
+    padding: 16px 22px;
+    border-radius: 26px;
+    background: var(--color-lilac-tint);
+    color: var(--color-ink);
+  }
+
+  .nv-stage__details + .nv-stage__details {
+    margin-top: -12px;
+  }
+
+  .nv-stage__details summary {
+    min-height: 28px;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 28px;
+    letter-spacing: 0;
+    list-style: revert;
+    cursor: pointer;
+  }
+
+  .nv-stage__details-text {
+    margin-top: 8px;
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  .nv-stage__details-text p {
+    margin: 0;
+  }
+
+  .nv-stage__bar {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: min(560px, calc(100% - 24px));
+    padding: 8px 8px 8px 28px;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    color: var(--color-ink);
+    box-shadow: 0 0 0 4px var(--color-ink);
+    transform: translate(-50%, 140%);
+    transition: transform 0.35s ease-out;
+  }
+
+  .nv-stage__bar.is-shown {
+    transform: translateX(-50%);
+  }
+
+  .nv-stage .nv-stage__bar-text {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    color: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .nv-stage__bar-text strong {
+    font-weight: 800;
+  }
+
+  .nv-stage__bar-button {
+    flex: none;
+    min-height: 54px;
+    padding-inline: 28px;
+    background: var(--color-orange);
+    color: var(--color-ink);
+  }
+
+  .nv-stage :is(button, summary, a, input):focus-visible {
+    outline: 4px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-white);
+  }
+
+  @media screen and (max-width: 749px) {
+    .nv-stage__frame {
+      border-radius: 40px;
+    }
+
+    .nv-stage__thumb {
+      width: 80px;
+      height: 80px;
+      border-radius: 26px;
+    }
+
+    .nv-stage__quantity button {
+      width: 44px;
+    }
+
+    .nv-stage__add {
+      font-size: 20px;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .nv-stage__title {
+      font-size: clamp(84px, 11vw, 158px);
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .nv-stage__grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nv-stage__shape,
+    .nv-stage__media,
+    .nv-stage__bar,
+    .nv-stage__add {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product stage",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "info": "Runs around the spinning badge. Leave empty to hide it.",
+      "default": "so dewy * so fresh *"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_drop",
+      "label": "Show the smiling drop picture",
+      "info": "Only for products with one picture.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_plant",
+      "label": "Show the aloe plant picture",
+      "info": "Only for products with one picture and aloe in them.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sticky_bar",
+      "label": "Show the sticky bar",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Stage colours for extra pictures"
+    },
+    {
+      "type": "color",
+      "id": "stage_color_1",
+      "label": "Colour 1",
+      "default": "#FF7BB5"
+    },
+    {
+      "type": "color",
+      "id": "stage_color_2",
+      "label": "Colour 2",
+      "default": "#6FD3FF"
+    },
+    {
+      "type": "color",
+      "id": "stage_color_3",
+      "label": "Colour 3",
+      "default": "#4B3BFF"
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-6"
+    },
+    {
+      "type": "header",
+      "content": "Padding on desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 105
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Padding on phones and tablets"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 65
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1
+    },
+    {
+      "type": "chips",
+      "name": "Chips",
+      "limit": 1
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1
+    },
+    {
+      "type": "variant_picker",
+      "name": "Size picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "picker_type",
+          "label": "Style",
+          "options": [
+            {
+              "value": "button",
+              "label": "Buttons"
+            }
+          ],
+          "default": "button"
+        },
+        {
+          "type": "select",
+          "id": "swatch_shape",
+          "label": "Swatches",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ],
+          "default": "none"
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Quantity and button",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "label": "Show express checkout",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shipping and returns"
+        },
+        {
+          "type": "select",
+          "id": "source",
+          "label": "Content",
+          "options": [
+            {
+              "value": "text",
+              "label": "The text below"
+            },
+            {
+              "value": "ingredients",
+              "label": "The full ingredients list"
+            }
+          ],
+          "default": "text"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

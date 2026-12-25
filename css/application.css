@@ -16,6 +16,9 @@
 @import "./layout.css" layer(components);
 @import "./utilities.css" layer(utilities);
 
+/* Dawn's own parts. Outside the layers, because Dawn's CSS is too. */
+@import "./dawn.css";
+
 @theme static {
   /* Colours */
   --color-*: initial;

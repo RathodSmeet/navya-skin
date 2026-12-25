@@ -1,103 +1,159 @@
 {
   "sections": {
     "main": {
-      "type": "main-product",
+      "type": "custom-product-stage",
       "blocks": {
-        "vendor": {
-          "type": "text",
-          "settings": {
-            "text": "{{ product.vendor }}",
-            "text_style": "uppercase"
-          }
+        "description_1": {
+          "type": "description",
+          "settings": {}
         },
-        "title": {
-          "type": "title"
+        "chips_2": {
+          "type": "chips",
+          "settings": {}
         },
-        "price": {
-          "type": "price"
+        "price_3": {
+          "type": "price",
+          "settings": {}
         },
-        "variant_picker": {
+        "variant_picker_4": {
           "type": "variant_picker",
           "settings": {
             "picker_type": "button",
-            "swatch_shape": "circle"
+            "swatch_shape": "none"
           }
         },
-        "quantity_selector": {
-          "type": "quantity_selector"
-        },
-        "buy_buttons": {
+        "buy_buttons_5": {
           "type": "buy_buttons",
           "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "show_dynamic_checkout": false
           }
         },
-        "description": {
-          "type": "description"
-        },
-        "share": {
-          "type": "share",
+        "accordion_6": {
+          "type": "accordion",
           "settings": {
-            "share_label": "Share"
+            "heading": "Full ingredients list",
+            "source": "ingredients"
+          }
+        },
+        "accordion_7": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Shipping and returns",
+            "source": "text",
+            "content": "<p>Shipping is free over ₹999. Unopened products can be returned.</p>"
+          }
+        },
+        "accordion_8": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Patch test first",
+            "source": "text",
+            "content": "<p>Try a little on your inner arm and wait a day before using it on your face.</p>"
           }
         }
       },
       "block_order": [
-        "vendor",
-        "title",
-        "price",
-        "variant_picker",
-        "quantity_selector",
-        "buy_buttons",
-        "description",
-        "share"
+        "description_1",
+        "chips_2",
+        "price_3",
+        "variant_picker_4",
+        "buy_buttons_5",
+        "accordion_6",
+        "accordion_7",
+        "accordion_8"
       ],
       "settings": {
-        "enable_sticky_info": true,
-        "color_scheme": "scheme-1",
-        "media_position": "left",
-        "gallery_layout": "stacked",
-        "media_size": "large",
-        "constrain_to_viewport": true,
-        "media_fit": "contain",
-        "image_zoom": "lightbox",
-        "mobile_thumbnails": "hide",
-        "hide_variants": true,
-        "enable_video_looping": false,
-        "padding_top": 36,
-        "padding_bottom": 12
+        "badge_text": "so dewy * so fresh *",
+        "show_drop": true,
+        "show_plant": true,
+        "show_sticky_bar": true,
+        "color_scheme": "scheme-6",
+        "padding_top": 105,
+        "padding_bottom": 100,
+        "padding_top_mobile": 100,
+        "padding_bottom_mobile": 65
+      }
+    },
+    "marquee": {
+      "type": "custom-marquee",
+      "blocks": {
+        "word_1": {
+          "type": "word",
+          "settings": {
+            "text": "Drip",
+            "shape": "flower-yellow"
+          }
+        },
+        "word_2": {
+          "type": "word",
+          "settings": {
+            "text": "Press",
+            "shape": "flower-pink"
+          }
+        },
+        "word_3": {
+          "type": "word",
+          "settings": {
+            "text": "Glow",
+            "shape": "flower-orange"
+          }
+        },
+        "word_4": {
+          "type": "word",
+          "settings": {
+            "text": "Repeat",
+            "shape": "flower-yellow"
+          }
+        }
+      },
+      "block_order": [
+        "word_1",
+        "word_2",
+        "word_3",
+        "word_4"
+      ],
+      "settings": {
+        "font": "display",
+        "speed": 26,
+        "color_scheme": "scheme-3",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "steps": {
+      "type": "custom-product-steps",
+      "settings": {
+        "heading": "Three moves, done"
+      }
+    },
+    "ingredients": {
+      "type": "custom-product-ingredients",
+      "settings": {
+        "heading": "What is in there?"
+      }
+    },
+    "pairs": {
+      "type": "custom-pairs-with",
+      "settings": {
+        "heading": "Bring a friend"
       }
     },
     "disclosures": {
       "type": "disclosures",
       "settings": {
         "padding_top": 36,
-        "padding_bottom": 0
-      }
-    },
-    "related-products": {
-      "type": "related-products",
-      "settings": {
-        "heading": "You may also like",
-        "heading_size": "h2",
-        "products_to_show": 4,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 28
+        "padding_bottom": 36
       }
     }
   },
   "order": [
     "main",
-    "disclosures",
-    "related-products"
+    "marquee",
+    "steps",
+    "ingredients",
+    "pairs",
+    "disclosures"
   ]
 }

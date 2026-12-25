@@ -1,5 +1,6 @@
 {
   "current": {
+    "free_shipping_amount": 999,
     "logo_width": 90,
     "customer_account_menu": "customer-account-main-menu",
     "color_schemes": {
@@ -212,7 +213,7 @@
     "social_vimeo_link": "",
     "predictive_search_enabled": true,
     "predictive_search_show_vendor": false,
-    "predictive_search_show_price": false,
+    "predictive_search_show_price": true,
     "currency_code_enabled": false,
     "cart_type": "drawer",
     "show_vendor": false,
@@ -404,7 +405,7 @@
       "social_vimeo_link": "",
       "predictive_search_enabled": true,
       "predictive_search_show_vendor": false,
-      "predictive_search_show_price": false,
+      "predictive_search_show_price": true,
       "currency_code_enabled": true,
       "cart_type": "notification",
       "show_vendor": false,

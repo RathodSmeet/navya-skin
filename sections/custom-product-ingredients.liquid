@@ -1,0 +1,225 @@
+{%- comment -%}
+  Product ingredients: cards from the product's "ingredients" metafield. Hidden when it is empty.
+{%- endcomment -%}
+
+{%- liquid
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+  assign sub_tag = 'h3'
+  if heading_tag == 'h3'
+    assign sub_tag = 'h4'
+  endif
+  assign ingredients = product.metafields.custom.ingredients.value
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- if ingredients.size > 0 -%}
+  <div class="nv-inside color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_scallop %} nv-scallop{% endif %} {{ section.settings.custom_class | escape }}" style="--scallop-color: {{ section.settings.scallop_color }}; --heading-color: {{ section.settings.heading_color }};">
+    <div class="section-{{ section.id }}-padding">
+    <div class="nv-container">
+      {%- if section.settings.heading != blank -%}
+        <{{ heading_tag }} class="nv-heading nv-heading--color nv-heading--space">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+      {%- endif -%}
+      <div class="nv-grid">
+        {%- for item in ingredients -%}
+          {%- liquid
+            assign shape = item.shape.value | default: 'flower'
+            assign icon_color = 'white'
+            assign motion = 'nv-spin'
+            case forloop.index
+              when 2
+                assign icon_color = 'blue'
+              when 3
+                assign icon_color = 'orange'
+            endcase
+            case shape
+              when 'drop'
+                assign motion = 'nv-bob'
+              when 'star'
+                assign motion = 'nv-wiggle'
+            endcase
+            assign preset = shape | append: '-' | append: icon_color
+          -%}
+          <div class="nv-inside__card nv-rise" style="background: {{ item.color.value }};">
+            {% render 'custom-shape', preset: preset, css_class: motion %}
+            <{{ sub_tag }} class="nv-inside__name">{{ item.name.value | escape }}</{{ sub_tag }}>
+            <p class="nv-inside__text">{{ item.description.value | escape }}</p>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .nv-inside__card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 30px;
+    border-radius: 44px;
+    color: var(--color-ink);
+  }
+
+  .nv-inside__card .nv-shape {
+    width: 130px;
+  }
+
+  .nv-inside__name {
+    margin: 0;
+    color: inherit;
+    font-family: var(--font-display);
+    font-size: clamp(42px, 4.2vw, 60px);
+    line-height: 0.9;
+    letter-spacing: 0;
+  }
+
+  .nv-inside__text {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product ingredients",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What is in there?"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "options": [
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading colour",
+      "default": "#FFC928"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-9"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_scallop",
+      "label": "Scalloped top edge",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "scallop_color",
+      "label": "Colour of the section above",
+      "info": "Colours the scallops, so they look like part of the section above.",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Padding on desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 130
+    },
+    {
+      "type": "header",
+      "content": "Padding on phones and tablets"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 70
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS class"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product ingredients"
+    }
+  ]
+}
+{% endschema %}

@@ -155,17 +155,18 @@ Steps and ingredients belong to the product, not the section. Otherwise every pr
 | 2 | Colour hero | Home, top | home | high | built |
 | 3 | Marquee | Home and Product | all | low | built |
 | 4 | Shelf slider | Home, "Shelf party" | home | medium | built |
-| 5 | Skin moods | Home, "How is your skin feeling?" | home | medium | pending |
-| 6 | Ingredient bubbles | Home, "Poke the good stuff" | home | medium | pending |
-| 7 | Squish slider | Home, "Squish, rub, gone" | home | medium | pending |
-| 8 | FAQ | Home, "Ask away" | home | low | pending |
-| 9 | Product stage | Product, top | product | high | pending |
-| 10 | Product steps | Product, "Three moves, done" | product | medium | pending |
-| 11 | Product ingredients | Product, "What is in there?" | product | low | pending |
-| 12 | Pairs with | Product, "Bring a friend" | product | low | pending |
-| 13 | Header | all pages, top | all | medium | pending |
-| 14 | Footer and wordmark | all pages, bottom | all | medium | pending |
-| 15 | Cart drawer | not designed | all | medium | pending |
+| 5 | Skin moods | Home, "How is your skin feeling?" | home | medium | built |
+| 6 | Ingredient bubbles | Home, "Poke the good stuff" | home | medium | built |
+| 7 | Squish slider | Home, "Squish, rub, gone" | home | medium | built |
+| 8 | FAQ | Home, "Ask away" | home | low | built |
+| 9 | Product stage | Product, top | product | high | built |
+| 10 | Product steps | Product, "Three moves, done" | product | medium | built |
+| 11 | Product ingredients | Product, "What is in there?" | product | low | built |
+| 12 | Pairs with | Product, "Bring a friend" | product | low | built |
+| 13 | Header | all pages, top | all | medium | built |
+| 14 | Footer and wordmark | all pages, bottom | all | medium | built |
+| 15 | Cart drawer | not designed | all | medium | built |
+| 16 | Page hero, collection, search, blog, pages, 404, password | not designed | all others | medium | built |
 
 ### Settings every section has
 
@@ -267,17 +268,26 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 - Checked in the store at 1440px and 390px. Arrows, keyboard, reduced motion, and the 900px and 1920px layouts were tested outside the store.
 
 ## Skin moods
-**File:** `sections/custom-skin-moods.liquid`. **Scheme:** 1
+**File:** `sections/custom-skin-moods.liquid`. **Scheme:** 1. **Script:** `custom-skin-moods` in `assets/custom.js`. **Characters:** `snippets/custom-mood-character.liquid`
 
 **Look:** four coloured panels, each with a blinking character. The open panel grows to almost twice the width and shows a product tip. On phones, the panels stack.
 
-**Settings:** `heading`, `heading_tag`.
+**Settings:** `heading`, `heading_tag` (h2, h3), `heading_color` (blue). Padding defaults to 130 on desktop and 70 on phones.
 
-**Blocks:** `mood`, up to 4: `character` (thirsty, shiny, sleepy, touchy), `title`, `text`, `product`, `background_color`, `text_color`.
+**Blocks:** `mood`, up to 4: `character` (thirsty, shiny, sleepy, touchy), `title`, `text`, `product`, `link_label` (empty shows "Try" and the product name), `background_color`, `text_color`.
 
-**Behaviour:** one panel open at a time, the first by default. Real buttons with `aria-expanded` and `aria-controls`.
+**Behaviour**
+- One panel is always open, the first by default. Real buttons with `aria-expanded` and `aria-controls`.
+- The open panel's button has `aria-disabled`, because it can't be closed.
+- On phones, the tapped panel stays in place when a panel above it closes.
+- Without JavaScript, every tip shows.
 
 **Copy:** Thirsty > Barrier Cream. Shiny > Cloud Gel. Sleepy > Dew Serum. Touchy > Soft Reset.
+
+**Build notes**
+- `heading_color` was added because the design has a blue heading, while scheme 1 has ink text.
+- From 750px to 989px, the panels sit two by two. The design has no tablet version, and four in a row cut off the titles.
+- Checked in the store at 1440px and 390px. Buttons, keyboard, reduced motion, no JavaScript, and widths from 320px to 1920px were tested outside the store.
 
 ## Ingredient bubbles
 **File:** `sections/custom-ingredient-bubbles.liquid`. **Scheme:** 9. Scalloped top.
@@ -292,6 +302,10 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 - The `ingredient` definition must exist in the store before this section is uploaded.
 - Bubble positions are designed for five items. Fewer items use the first positions.
 
+**Build notes**
+- `heading_color` and `anchor` were added. With no ingredients chosen, the first five are used.
+- Without JavaScript, all cards show and the bubbles are hidden.
+
 ## Squish slider
 **File:** `sections/custom-squish-slider.liquid`. **Scheme:** 8. Scalloped top.
 
@@ -303,6 +317,10 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 
 **Risks:** show texture only. No skin results, because the product isn't real.
 
+**Build notes**
+- With no pictures chosen, it draws the gel texture from the design.
+- The stage is 4:3 on phones, so the drawing stays readable.
+
 ## FAQ
 **File:** `sections/custom-faq.liquid`. **Scheme:** 1
 
@@ -313,6 +331,9 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 **Blocks:** `question`: `question`, `answer` (richtext), `background_color`, `open` (checkbox).
 
 **Notes:** native `details` and `summary`, no JavaScript. `FAQPage` JSON-LD is printed only when `output_schema` is on, so two FAQ sections can't duplicate it.
+
+**Build notes**
+- Also used on the Help page, with two more questions.
 
 ## Product stage
 **File:** `sections/custom-product-stage.liquid`. **Scheme:** 6
@@ -335,6 +356,13 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 - Use Shopify's product structured data once only.
 - The design doesn't show express checkout buttons. Decide when approving the schema.
 
+**Build notes**
+- Express checkout is a block setting, off by default, because the design has none.
+- The size picker uses Dawn's variant picker, so sold-out sizes and links to a size work.
+- Pictures 2 and 3 get the design's sky and blue stages. Products with one picture get a drawn drop, and an aloe plant if they contain aloe.
+- If a product's colour is the same as the page (Barrier Cream), its stage uses the flower colour instead.
+- The sticky bar appears only once the main button has scrolled out of view.
+
 ## Product steps
 **File:** `sections/custom-product-steps.liquid`. **Scheme:** 1
 
@@ -352,6 +380,9 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 **Settings:** `heading`, `heading_tag`. **Content:** `product.metafields.custom.ingredients`. Hidden if empty.
 
 **Note:** the design's wording for each ingredient differs slightly between Home and Product. Both will use the one text saved in the metaobject.
+
+**Build notes**
+- Icon colours follow the design: white, blue, orange.
 
 ## Pairs with
 **File:** `sections/custom-pairs-with.liquid`. **Scheme:** 8. Scalloped top.
@@ -372,6 +403,11 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 - The design has no search or account link. Keep Dawn's search, because shoppers expect it.
 - The header overlaps the hero, so other templates need space at the top.
 
+**Build notes**
+- Built as `sections/custom-header.liquid` instead of styling Dawn's header, because the markup differs too much.
+- "Shop" opens a list of collections. Search and account were added. The design has neither.
+- The mobile menu starts below 990px.
+
 ## Footer and wordmark
 **Files:** Dawn's `footer.liquid`, styled in `css/layout.css`, plus `sections/custom-footer-wordmark.liquid` in the footer group. **Scheme:** 3
 
@@ -380,6 +416,9 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 **Wordmark settings:** `text`, `color_1` to `color_5`. The large text is decorative and `aria-hidden`.
 
 **Keep:** the line saying this is a concept store.
+
+**Build notes**
+- Built as one section, `sections/custom-footer.liquid`. Policy links and a country picker were added. The picker shows only when the store sells to more than one country.
 
 ## Cart drawer
 **File:** Dawn's cart drawer, styled in `css/layout.css`
@@ -390,6 +429,10 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 
 **Risks:** design it on the canvas before building. The ₹999 limit should come from a theme setting, not the code.
 
+**Build notes**
+- Dawn's drawer, styled in `css/dawn.css`, with one added line for the free shipping bar.
+- The amount is in Theme settings > Navya Skin. The matching free shipping rate is in Settings > Shipping and delivery.
+
 ---
 
 ## 4. Questions to settle
@@ -398,8 +441,6 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 |---|---|
 | Is "Navya Skin" free to use as a brand name? | Making the store public |
 | Figma link | Publishing the case study |
-| Express checkout buttons: show or hide? | Product stage |
-| Cart drawer design | Cart drawer |
 
 ## 5. Known limits
 

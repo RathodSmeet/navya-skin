@@ -1,0 +1,239 @@
+{%- comment -%}
+  Search page: Dawn's search box and suggestions with our product card for the results.
+{%- endcomment -%}
+
+{{ 'component-search.css' | asset_url | stylesheet_tag }}
+{{ 'component-facets.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'main-search.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="nv-search color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_scallop %} nv-scallop{% endif %} {{ section.settings.custom_class | escape }}">
+  <div class="section-{{ section.id }}-padding">
+    {%- paginate search.results by 24 -%}
+      <div class="nv-container">
+        <predictive-search class="nv-search__box" data-loading-text="{{ 'accessibility.loading' | t }}">
+          <main-search>
+            <form action="{{ routes.search_url }}" method="get" role="search" class="search">
+              <div class="nv-search__field">
+                <label class="visually-hidden" for="Search-In-Template">{{ 'general.search.search' | t }}</label>
+                <input
+                  class="nv-input search__input"
+                  id="Search-In-Template"
+                  type="search"
+                  name="q"
+                  value="{{ search.terms | escape }}"
+                  placeholder="{{ 'custom.search.placeholder' | t }}"
+                  role="combobox"
+                  aria-expanded="false"
+                  aria-owns="predictive-search-results"
+                  aria-controls="predictive-search-results"
+                  aria-haspopup="listbox"
+                  aria-autocomplete="list"
+                  autocorrect="off"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                >
+                <input name="options[prefix]" type="hidden" value="last">
+                <div class="predictive-search predictive-search--search-template" tabindex="-1" data-predictive-search>
+                  {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+                </div>
+                <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+                <button type="reset" class="nv-search__reset reset__button{% if search.terms == blank %} hidden{% endif %}" aria-label="{{ 'general.search.reset' | t }}">
+                  <span class="svg-wrapper">{{ 'icon-close.svg' | inline_asset_content }}</span>
+                </button>
+                <button type="submit" class="nv-button">{{ 'general.search.search' | t }}</button>
+              </div>
+            </form>
+          </main-search>
+        </predictive-search>
+      </div>
+
+      {%- if search.performed -%}
+        {%- if search.filters != empty -%}
+          <aside class="nv-container nv-facets" id="main-search-filters" data-id="{{ section.id }}" aria-label="{{ 'products.facets.filter_and_sort' | t }}">
+            {% render 'facets', results: search, enable_filtering: true, enable_sorting: true, filter_type: 'horizontal' %}
+          </aside>
+        {%- else -%}
+          <p class="nv-container nv-search__status" role="status">
+            {%- if search.results_count > 0 -%}
+              {{ 'templates.search.results_with_count_and_term' | t: terms: search.terms, count: search.results_count }}
+            {%- else -%}
+              {{ 'templates.search.no_results' | t: terms: search.terms }}
+            {%- endif -%}
+          </p>
+        {%- endif -%}
+
+        <div class="nv-container product-grid-container" id="ProductGridContainer">
+          <div id="product-grid" data-id="{{ section.id }}" class="collection">
+            <div class="loading-overlay gradient"></div>
+            {%- if search.results_count > 0 -%}
+              <h2 class="visually-hidden">{{ 'templates.search.title' | t }}</h2>
+              <ul class="nv-grid" role="list">
+                {%- for item in search.results -%}
+                  {%- assign loading = 'lazy' -%}
+                  {%- if forloop.first -%}
+                    {%- assign loading = 'eager' -%}
+                  {%- endif -%}
+                  <li>
+                    {%- if item.object_type == 'product' -%}
+                      {% render 'custom-product-card', product: item, section_id: section.id, loading: loading, sizes: '(min-width: 990px) 390px, 90vw' %}
+                    {%- else -%}
+                      {% render 'custom-text-card', title: item.title, url: item.url, text: item.content, index: forloop.index0 %}
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+              {%- if paginate.pages > 1 -%}
+                {% render 'pagination', paginate: paginate %}
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .nv-search__box {
+    display: block;
+    max-width: 760px;
+    margin-bottom: 28px;
+  }
+
+  .nv-search__field {
+    position: relative;
+    display: flex;
+    gap: 8px;
+  }
+
+  .nv-search__field .nv-input {
+    flex: 1;
+    min-width: 0;
+    padding-right: 56px;
+  }
+
+  .nv-search__field .nv-input {
+    background: var(--color-lilac-tint);
+    box-shadow: 0 0 0 2px rgb(30 10 60 / 0.6);
+  }
+
+  .nv-search__field .nv-input:focus {
+    outline: 0;
+    box-shadow: 0 0 0 4px var(--color-ink);
+  }
+
+  .nv-search__reset {
+    position: absolute;
+    top: 6px;
+    right: 158px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .nv-search .nv-search__status {
+    margin-block: 0 28px;
+    color: rgb(var(--color-foreground));
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .nv-search .predictive-search {
+    top: calc(100% + 8px);
+    border-radius: 26px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Search page",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": [
+      "search"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Padding on desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 130
+    },
+    {
+      "type": "header",
+      "content": "Padding on phones and tablets"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 70
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS class"
+    }
+  ]
+}
+{% endschema %}

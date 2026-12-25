@@ -1,0 +1,490 @@
+{%- comment -%}
+  Skin moods: up to four panels, each with a character. One panel is open at a time and shows a product tip.
+  The custom-skin-moods element in assets/custom.js runs the panels. Without JavaScript, every tip shows.
+{%- endcomment -%}
+
+{%- liquid
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+  assign panel_heading_tag = 'h3'
+  if heading_tag == 'h3'
+    assign panel_heading_tag = 'h4'
+  endif
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+<custom-skin-moods{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}
+  class="nv-moods color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class | escape }}"
+  style="--heading-color: {{ section.settings.heading_color }};"
+>
+  <div class="section-{{ section.id }}-padding">
+    <div class="nv-container">
+      {%- if section.settings.heading != blank -%}
+        <{{ heading_tag }} class="nv-heading nv-moods__heading">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="nv-moods__list">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign product = block.settings.product
+              assign image = product.featured_media.preview_image
+              assign tip_id = 'mood-' | append: section.id | append: '-' | append: block.id
+              assign link_label = block.settings.link_label | escape
+              if link_label == blank and product != blank
+                assign link_label = 'custom.skin_moods.try' | t: product: product.title
+              endif
+            -%}
+            <div
+              class="nv-mood nv-rise{% if forloop.first %} is-open{% endif %}"
+              style="--mood-color: {{ block.settings.background_color }}; --mood-text: {{ block.settings.text_color }}; --mood-delay: {{ forloop.index0 | times: -0.7 }}s;"
+              {{ block.shopify_attributes }}
+            >
+              <{{ panel_heading_tag }} class="nv-mood__heading">
+                <button type="button" class="nv-mood__button" aria-controls="{{ tip_id }}">
+                  {% render 'custom-mood-character', character: block.settings.character, css_class: 'nv-mood__character nv-wiggle' %}
+                  <span class="nv-title nv-mood__title">{{ block.settings.title | default: block.settings.character | escape }}</span>
+                </button>
+              </{{ panel_heading_tag }}>
+
+              <div class="nv-mood__tip" id="{{ tip_id }}">
+                <div class="nv-mood__card nv-pop">
+                  {%- if image != blank -%}
+                    {{
+                      image
+                      | image_url: width: 186
+                      | image_tag: loading: 'lazy', sizes: '62px', widths: '62, 124, 186', alt: '', class: 'nv-mood__image nv-wiggle'
+                    }}
+                  {%- endif -%}
+                  <div class="nv-mood__copy">
+                    {%- if block.settings.text != blank -%}
+                      <p class="nv-mood__text">{{ block.settings.text | escape }}</p>
+                    {%- endif -%}
+                    {%- if product != blank -%}
+                      <a class="nv-mood__link" href="{{ product.url }}">{{ link_label }}</a>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</custom-skin-moods>
+
+{% stylesheet %}
+  .nv-moods {
+    display: block;
+  }
+
+  .nv-moods .nv-moods__heading {
+    margin-bottom: clamp(32px, 4vw, 56px);
+    color: var(--heading-color, currentColor);
+  }
+
+  .nv-moods__list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .nv-mood {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 44px;
+    background: var(--mood-color);
+    color: var(--mood-text);
+  }
+
+  .nv-mood__heading {
+    display: flex;
+    flex: 1;
+    margin: 0;
+    color: inherit;
+  }
+
+  .nv-mood__button {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 26px 10px 14px;
+    border: 0;
+    border-radius: 44px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .nv-mood__button[aria-disabled='true'] {
+    cursor: default;
+  }
+
+  .nv-mood__button:focus-visible {
+    outline: 4px solid currentColor;
+    outline-offset: -10px;
+    box-shadow: none;
+  }
+
+  .nv-mood__character {
+    width: min(100%, clamp(150px, 17vw, 250px));
+    animation-delay: var(--mood-delay);
+  }
+
+  .nv-mood__title {
+    font-size: clamp(42px, 4.3vw, 62px);
+    line-height: 0.9;
+  }
+
+  .nv-mood-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nv-mood-blink 4.2s var(--mood-delay, 0s) infinite;
+  }
+
+  @keyframes nv-mood-blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.08); }
+  }
+
+  @media (scripting: enabled) {
+    .nv-mood:not(.is-open) .nv-mood__tip {
+      display: none;
+    }
+  }
+
+  .nv-mood__card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 14px 14px;
+    padding: 16px 20px;
+    border-radius: 32px;
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
+
+  .nv-mood__image {
+    flex: none;
+    width: 62px;
+    height: auto;
+  }
+
+  .nv-mood__copy {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .nv-mood__text {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
+
+  .nv-mood__link {
+    display: inline-block;
+    padding: 10px 0;
+    color: inherit;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: 0;
+    text-underline-offset: 3px;
+  }
+
+  .nv-mood__link:focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  /* Tablets: two by two, because four in a row leaves no room for the titles */
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .nv-moods__list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .nv-moods__list {
+      flex-direction: row;
+    }
+
+    .nv-mood {
+      flex: 1 1 0;
+      min-height: clamp(376px, 38vw, 540px);
+      transition: flex-grow 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+    }
+
+    .nv-mood.is-open {
+      flex-grow: 1.9;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nv-mood {
+      transition: none;
+    }
+
+    .nv-mood-eyes {
+      animation: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Skin moods",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How is your skin feeling?"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "options": [
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Link name",
+      "info": "Lets a menu link to this section. For example, faq works with the link /#faq."
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading colour",
+      "default": "#4B3BFF"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Padding on desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 130
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 130
+    },
+    {
+      "type": "header",
+      "content": "Padding on phones and tablets"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 70
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mood",
+      "name": "Mood",
+      "settings": [
+        {
+          "type": "select",
+          "id": "character",
+          "label": "Character",
+          "options": [
+            {
+              "value": "thirsty",
+              "label": "Thirsty"
+            },
+            {
+              "value": "shiny",
+              "label": "Shiny"
+            },
+            {
+              "value": "sleepy",
+              "label": "Sleepy"
+            },
+            {
+              "value": "touchy",
+              "label": "Touchy"
+            }
+          ],
+          "default": "thirsty"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Thirsty"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Feels tight and dry by noon."
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link text",
+          "info": "Leave empty to show \"Try\" and the product name."
+        },
+        {
+          "type": "header",
+          "content": "Colours"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Background",
+          "default": "#4B3BFF"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text",
+          "default": "#FFFFFF"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Skin moods",
+      "blocks": [
+        {
+          "type": "mood",
+          "settings": {
+            "character": "thirsty",
+            "title": "Thirsty",
+            "text": "Feels tight and dry by noon.",
+            "background_color": "#4B3BFF",
+            "text_color": "#FFFFFF"
+          }
+        },
+        {
+          "type": "mood",
+          "settings": {
+            "character": "shiny",
+            "title": "Shiny",
+            "text": "Glowing. A bit too much.",
+            "background_color": "#FF5A1F",
+            "text_color": "#1E0A3C"
+          }
+        },
+        {
+          "type": "mood",
+          "settings": {
+            "character": "sleepy",
+            "title": "Sleepy",
+            "text": "Dull, flat, needs a wake-up.",
+            "background_color": "#B7F34A",
+            "text_color": "#1E0A3C"
+          }
+        },
+        {
+          "type": "mood",
+          "settings": {
+            "character": "touchy",
+            "title": "Touchy",
+            "text": "Reacts to everything.",
+            "background_color": "#FFC928",
+            "text_color": "#1E0A3C"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

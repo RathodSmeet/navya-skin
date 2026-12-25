@@ -1,0 +1,115 @@
+{
+  "sections": {
+    "hero": {
+      "type": "custom-page-hero",
+      "settings": {
+        "heading_tag": "h1",
+        "show_breadcrumb": true,
+        "shape_1": "smiley",
+        "shape_2": "drop-white",
+        "color_scheme": "scheme-7",
+        "padding_top": 150,
+        "padding_bottom": 90,
+        "padding_top_mobile": 130,
+        "padding_bottom_mobile": 70,
+        "heading": "How can we help?",
+        "text": "<p>The short answers live here.</p>"
+      }
+    },
+    "faq": {
+      "type": "custom-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "What order do they go in?",
+            "answer": "<p>Thinnest to thickest: cleanser, then serum, then gel or cream.</p>",
+            "background_color": "#FF7BB5",
+            "open": true
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is there added fragrance?",
+            "answer": "<p>Nope. None in the whole range.</p>",
+            "background_color": "#6FD3FF",
+            "open": false
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Should I patch test?",
+            "answer": "<p>Always. Try a little on your inner arm and wait a day before it goes on your face.</p>",
+            "background_color": "#B7F34A",
+            "open": false
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "What does shipping cost?",
+            "answer": "<p>Free over ₹999. Below that, the cost shows at checkout.</p>",
+            "background_color": "#C9A6FF",
+            "open": false
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return something?",
+            "answer": "<p>Yes, if it is unopened. Send a message from the contact page and we'll sort it out.</p>",
+            "background_color": "#FFC928",
+            "open": false
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I really order this?",
+            "answer": "<p>No. Navya Skin is a concept store made for a portfolio. The products, prices and ingredient lists are samples.</p>",
+            "background_color": "#FF7BB5",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
+      ],
+      "settings": {
+        "heading": "Ask away",
+        "output_schema": true,
+        "anchor": "faq"
+      }
+    },
+    "contact": {
+      "type": "custom-page-hero",
+      "settings": {
+        "heading_tag": "h2",
+        "show_breadcrumb": false,
+        "shape_1": "flower-white",
+        "shape_2": "star-lime",
+        "color_scheme": "scheme-2",
+        "padding_top": 110,
+        "padding_bottom": 110,
+        "padding_top_mobile": 80,
+        "padding_bottom_mobile": 80,
+        "heading": "Still stuck?",
+        "text": "<p>Send a note and tell us what you need.</p>",
+        "button_label": "Contact us",
+        "button_link": "shopify://pages/contact"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "faq",
+    "contact"
+  ]
+}

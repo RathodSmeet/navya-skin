@@ -54,7 +54,8 @@ If step 5 can't be done, say so and leave the section marked `pending`.
 - Our files start with `custom-`: `sections/custom-*.liquid`, `snippets/custom-*.liquid`.
 - All our JavaScript goes in `assets/custom.js`, as guarded custom elements.
 - CSS source is in `css/`. `assets/application.css.liquid` is generated: never edit it.
-- Don't edit Dawn's own section, snippet or JS files. To change one, copy it to a `custom-` file. Allowed edits: `layout/theme.liquid` (load our CSS and JS), `config/`, `locales/`, and the heading rules in `assets/base.css`.
+- Don't edit Dawn's own section, snippet or JS files. To change one, copy it to a `custom-` file. Allowed edits: `layout/theme.liquid` and `layout/password.liquid` (load our CSS and JS), `config/`, `locales/`, the heading rules in `assets/base.css`, and one line in `snippets/cart-drawer.liquid` that shows the free shipping bar (Dawn's script only accepts that file name).
+- Styles for Dawn's own parts (cart, filters, forms) go in `css/dawn.css`, which sits outside the CSS layers.
 - Don't write content into `templates/*.json` by hand. Add sections and content in the theme editor, then pull the result with `shopify theme pull`. Exception: Claude can prepare page content when Smeet approves it, after pulling the latest version.
 
 ## Decisions for this project
@@ -122,4 +123,5 @@ Use `--nodelete` when pushing to a theme that already exists, so files that are 
 Add a line for each real error: **Error**, **Cause**, **Fix**.
 
 - **Error:** Marquee words looked faded, and the word colour was ignored. **Cause:** Dawn sets `color` to 75% of the text colour on every `.color-scheme-N` element, with the same specificity as one class. **Fix:** set text colour on a child element, or use two classes when it sits on the scheme element itself.
+- **Error:** Content that should show without JavaScript stayed hidden. **Cause:** Dawn 16 always has `class="js"` on `<html>`, so `.js` and `.no-js` selectors tell you nothing. **Fix:** use `@media (scripting: enabled)` and `@media (scripting: none)`.
 - **Error:** `.nv-container` started 64px too far right. **Cause:** Dawn sets `box-sizing: inherit` on everything, outside any layer, so it beats `box-sizing` in our layered CSS. **Fix:** assume every box is `border-box`, and include padding in `max-width`.

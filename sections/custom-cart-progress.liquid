@@ -1,0 +1,26 @@
+{%- comment -%}
+  Free shipping bar on the cart page. It loads itself again when the cart changes.
+{%- endcomment -%}
+
+<custom-cart-progress class="nv-container nv-cart-progress" data-section="{{ section.id }}">
+  {% render 'custom-shipping-bar' %}
+</custom-cart-progress>
+
+{% schema %}
+{
+  "name": "Free shipping bar",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": [
+      "cart"
+    ]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Set the amount in Theme settings > Navya Skin."
+    }
+  ]
+}
+{% endschema %}

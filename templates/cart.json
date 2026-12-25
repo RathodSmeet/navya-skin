@@ -8,6 +8,10 @@
         "padding_bottom": 36
       }
     },
+    "progress": {
+      "type": "custom-cart-progress",
+      "settings": {}
+    },
     "cart-footer": {
       "type": "main-cart-footer",
       "settings": {
@@ -18,13 +22,11 @@
       "blocks": {
         "subtotal": {
           "type": "subtotal",
-          "settings": {
-          }
+          "settings": {}
         },
         "buttons": {
           "type": "buttons",
-          "settings": {
-          }
+          "settings": {}
         }
       },
       "block_order": [
@@ -35,6 +37,7 @@
   },
   "order": [
     "cart-items",
+    "progress",
     "cart-footer"
   ]
 }

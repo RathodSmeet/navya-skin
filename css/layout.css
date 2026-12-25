@@ -1,1 +1,12 @@
-/* Header, footer and cart drawer. Added in their own build steps. */
+/* Page layout shared by every template.
+   The header and footer keep their own CSS in their section files. */
+
+/* The header floats over the page. Pages whose first section doesn't allow for it get space at the top. */
+#MainContent:not(:has(.nv-under-header)) {
+  padding-top: 130px;
+}
+
+/* Leave room for the header when a link jumps to a section */
+:is(.nv-moods, .nv-ing, .nv-faq, .nv-squish)[id] {
+  scroll-margin-top: 60px;
+}

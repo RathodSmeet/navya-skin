@@ -1,36 +1,28 @@
 {
   "sections": {
-    "banner": {
-      "type": "main-collection-banner",
+    "hero": {
+      "type": "custom-page-hero",
       "settings": {
-        "show_collection_description": true,
-        "show_collection_image": false,
-        "color_scheme": "scheme-1"
+        "heading_tag": "h1",
+        "show_breadcrumb": true,
+        "shape_1": "flower-white",
+        "shape_2": "star-lime",
+        "color_scheme": "scheme-2",
+        "padding_top": 150,
+        "padding_bottom": 90,
+        "padding_top_mobile": 130,
+        "padding_bottom_mobile": 70
       }
     },
-    "product-grid": {
-      "type": "main-collection-product-grid",
+    "grid": {
+      "type": "custom-collection-grid",
       "settings": {
-        "products_per_page": 16,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": false,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "enable_filtering": true,
-        "filter_type": "horizontal",
-        "enable_sorting": true,
-        "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "per_page": 12
       }
     }
   },
   "order": [
-    "banner",
-    "product-grid"
+    "hero",
+    "grid"
   ]
 }

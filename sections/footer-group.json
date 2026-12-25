@@ -3,22 +3,44 @@
   "type": "footer",
   "sections": {
     "footer": {
-      "type": "footer",
-      "blocks": {},
-      "block_order": [],
+      "type": "custom-footer",
+      "blocks": {
+        "shop": {
+          "type": "links",
+          "settings": {
+            "menu": "navya-shop",
+            "label": "Shop links"
+          }
+        },
+        "help": {
+          "type": "links",
+          "settings": {
+            "menu": "navya-help",
+            "label": "Help links"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "help"
+      ],
       "settings": {
-        "color_scheme": "scheme-1",
-        "newsletter_enable": true,
-        "newsletter_heading": "Subscribe to our emails",
-        "enable_follow_on_shop": true,
-        "show_social": true,
-        "enable_country_selector": true,
-        "enable_language_selector": true,
-        "payment_enable": true,
-        "show_policy": true,
-        "margin_top": 0,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "show_newsletter": true,
+        "newsletter_heading": "Get the good mail",
+        "note": "Navya Skin is a concept store designed and built as a portfolio project. Nothing here is for sale.",
+        "show_policies": true,
+        "show_country": true,
+        "wordmark": "navya",
+        "letter_1": "#FF7BB5",
+        "letter_2": "#FFC928",
+        "letter_3": "#B7F34A",
+        "letter_4": "#6FD3FF",
+        "letter_5": "#FF5A1F",
+        "color_scheme": "scheme-3",
+        "padding_top": 130,
+        "padding_bottom": 0,
+        "padding_top_mobile": 70,
+        "padding_bottom_mobile": 0
       }
     }
   },

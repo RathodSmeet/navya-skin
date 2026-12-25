@@ -1,0 +1,41 @@
+{% doc %}
+  A coloured card with a title and short text, for collections, articles and pages.
+
+  @param {string} title - Card title
+  @param {string} url - Where the card goes
+  @param {string} [text] - Short text. Tags are removed and it is cut to 20 words.
+  @param {number} [index] - Position in the list, which picks the colour
+  @param {string} [note] - Small line above the title, such as a date
+  @param {image} [image] - Optional picture
+
+  @example
+  {% render 'custom-text-card', title: article.title, url: article.url, index: 0 %}
+{% enddoc %}
+
+{%- liquid
+  assign colors = 'pink,sky,yellow,lime,lilac,orange' | split: ','
+  assign color_index = index | default: 0 | modulo: 6
+  assign image_loading = 'lazy'
+  if color_index == 0 and index == 0
+    assign image_loading = 'eager'
+  endif
+  assign flowers = 'flower-white,flower-orange,flower-blue,flower-pink,flower-yellow,flower-white' | split: ','
+-%}
+
+<article class="nv-card nv-text-card" style="--card-color: var(--color-{{ colors[color_index] }}); --card-text: var(--color-ink);">
+  {% render 'custom-shape', preset: flowers[color_index], css_class: 'nv-text-card__flower nv-spin' %}
+  {%- if image != blank -%}
+    <div class="nv-card__media">
+      {{ image | image_url: width: 800 | image_tag: loading: image_loading, sizes: '(min-width: 990px) 390px, 90vw', widths: '300, 400, 600, 800', alt: '', class: 'nv-card__image' }}
+    </div>
+  {%- endif -%}
+  <div class="nv-text-card__copy">
+    {%- if note != blank -%}
+      <p class="nv-text-card__note">{{ note }}</p>
+    {%- endif -%}
+    <h3 class="nv-title"><a class="nv-card__link" href="{{ url }}">{{ title | escape }}</a></h3>
+    {%- if text != blank -%}
+      <p class="nv-card__note">{{ text | replace: '<', ' <' | strip_html | truncatewords: 20 }}</p>
+    {%- endif -%}
+  </div>
+</article>
