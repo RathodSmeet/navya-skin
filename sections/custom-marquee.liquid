@@ -88,10 +88,14 @@
     margin-top: -26px;
   }
 
+  /* Two classes, because Dawn's colour scheme rule fades text to 75% */
+  .nv-marquee .nv-marquee__strip {
+    color: var(--word-color, rgb(var(--color-foreground)));
+  }
+
   .nv-marquee__strip {
     margin-inline: -20px;
     overflow: hidden;
-    color: var(--word-color, rgb(var(--color-foreground)));
     transform: rotate(var(--tilt));
   }
 

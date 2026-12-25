@@ -114,4 +114,4 @@ Use `--nodelete` when pushing to a theme that already exists, so files that are 
 
 Add a line for each real error: **Error**, **Cause**, **Fix**.
 
-_(empty)_
+- **Error:** Marquee words looked faded, and the word colour was ignored. **Cause:** Dawn sets `color` to 75% of the text colour on every `.color-scheme-N` element, with the same specificity as one class. **Fix:** set text colour on a child element, or use two classes when it sits on the scheme element itself.
