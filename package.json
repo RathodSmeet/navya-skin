@@ -1,0 +1,14 @@
+{
+  "name": "navya-skin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shopify theme for a concept skincare brand, based on Dawn",
+  "scripts": {
+    "build": "tailwindcss -i css/application.css -o assets/application.css.liquid --watch",
+    "build:once": "tailwindcss -i css/application.css -o assets/application.css.liquid --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

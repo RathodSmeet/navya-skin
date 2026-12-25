@@ -59,6 +59,8 @@ If step 5 can't be done, say so and leave the section marked `pending`.
 | Backgrounds | Every section has a `color_scheme` setting. Exact brand colours are schemes 1 to 9 (see the brief). |
 | Sliders | Product rows use CSS scroll-snap, and the hero uses our own element. Swiper 11 only if a later section needs it. |
 | Fonts | Modak and Figtree, self-hosted WOFF2, preloaded, `font-display: swap`. |
+| Dawn's font settings | Set to a system font, so Dawn doesn't also download a font we don't use. The real fonts are set in `snippets/custom-fonts.liquid`. |
+| Tailwind reset | Left out, because it clashes with Dawn's own styles. Use plain CSS for borders. |
 | Main breakpoint | 990px (`max-width: 989px` for mobile). |
 
 ## Liquid checklist
@@ -98,7 +100,9 @@ If step 5 can't be done, say so and leave the section marked `pending`.
 ## Commands
 
 ```bash
-npm run build                                  # Tailwind watcher (added in the setup step)
+npm install                                    # once
+npm run build                                  # rebuild the CSS whenever a file changes
+npm run build:once                             # one minified build, before each commit
 shopify theme dev --store sr-development.myshopify.com         # local preview at http://127.0.0.1:9292
 shopify theme check                            # before each commit
 shopify theme push --unpublished               # upload as a new, unpublished theme

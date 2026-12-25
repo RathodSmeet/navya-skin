@@ -1,0 +1,77 @@
+/* Reusable pieces used by more than one section */
+
+.nv-container {
+  box-sizing: content-box;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Large section heading */
+.nv-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(54px, 9vw, 130px);
+  line-height: 0.86;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+/* Smaller display text: card titles, panel titles */
+.nv-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(36px, 3.3vw, 48px);
+  line-height: 0.92;
+  letter-spacing: 0;
+}
+
+/* Pill button. Colours come from the section's colour scheme. */
+.nv-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 10px 30px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-bounce);
+}
+
+.nv-button:active {
+  transform: scale(0.95);
+}
+
+.nv-button[disabled],
+.nv-button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .nv-button:not([disabled]):hover {
+    transform: scale(1.06) rotate(-2deg);
+  }
+}
+
+/* Scalloped edge at the top of a section.
+   Set --scallop-color to the colour of the section above. */
+.nv-scallop::before {
+  content: "";
+  display: block;
+  height: 32px;
+  margin-top: -1px;
+  background: radial-gradient(circle at 32px 0, var(--scallop-color, #ffffff) 31px, transparent 32px) 0 0 / 64px 32px repeat-x;
+}

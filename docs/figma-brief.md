@@ -64,8 +64,8 @@ Dawn ships schemes 1 to 5. We change those and add 6 to 9.
 
 - Variables: `--font-display: "Modak", "Baloo 2", cursive` and `--font-body: "Figtree", sans-serif`.
 - Modak has one weight. Always set `font-weight: 400`, so the browser doesn't fake a bold.
-- Setup step: look for both fonts in the theme editor's font picker first. If either is missing, self-host it.
-- Check that the ₹ sign displays correctly in Figtree on a real phone.
+- Both fonts are self-hosted from `assets/` (Open Font License, copies in `docs/licenses`).
+- Modak has no ₹ sign, so prices always use Figtree.
 
 ### Spacing, shape and layout
 
@@ -147,7 +147,7 @@ Steps and ingredients belong to the product, not the section. Otherwise every pr
 
 | # | Section | Design ref | Template | Complexity | Status |
 |---|---|---|---|---|---|
-| 0 | Theme setup (tokens, fonts, schemes, build) | all | all | medium | pending |
+| 0 | Theme setup (tokens, fonts, schemes, build) | all | all | medium | built |
 | 1 | Product card (snippet) | Home, "Shelf party" | all | medium | pending |
 | 2 | Colour hero | Home, top | home | high | pending |
 | 3 | Marquee | Home and Product | all | low | pending |

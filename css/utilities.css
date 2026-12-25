@@ -1,0 +1,51 @@
+/* Motion helpers. Every animation is switched off at the end for reduced motion. */
+
+@keyframes nv-bob {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-22px) rotate(7deg); }
+}
+
+@keyframes nv-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes nv-wiggle {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes nv-pop {
+  0% { transform: scale(0.6) rotate(-14deg); }
+  60% { transform: scale(1.07) rotate(4deg); }
+  100% { transform: none; }
+}
+
+@keyframes nv-rise {
+  from { transform: translateY(110px) rotate(3deg) scale(0.94); }
+  to { transform: none; }
+}
+
+.nv-bob { animation: nv-bob 5s ease-in-out infinite; }
+.nv-spin { animation: nv-spin 16s linear infinite; }
+.nv-wiggle { animation: nv-wiggle 2.6s ease-in-out infinite; }
+.nv-pop { animation: nv-pop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1); }
+
+@supports (animation-timeline: view()) {
+  .nv-rise {
+    animation: nv-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-bob,
+  .nv-spin,
+  .nv-wiggle,
+  .nv-pop,
+  .nv-rise,
+  .nv-button {
+    animation: none;
+    transition: none;
+  }
+}

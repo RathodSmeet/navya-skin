@@ -1,0 +1,62 @@
+/* Entry point. Holds imports and design tokens only.
+   Built to assets/application.css.liquid with: npm run build */
+
+@layer theme, base, components, utilities;
+
+/* Tailwind's reset is left out on purpose: Dawn has its own, and the two clash. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+/* Only our own files are scanned, so Dawn's class names never create extra CSS. */
+@source "../sections/custom-*.liquid";
+@source "../snippets/custom-*.liquid";
+
+@import "./base.css" layer(base);
+@import "./components.css" layer(components);
+@import "./layout.css" layer(components);
+@import "./utilities.css" layer(utilities);
+
+@theme static {
+  /* Colours */
+  --color-*: initial;
+  --color-ink: #1e0a3c;
+  --color-white: #ffffff;
+  --color-pink: #ff7bb5;
+  --color-blue: #4b3bff;
+  --color-lime: #b7f34a;
+  --color-orange: #ff5a1f;
+  --color-yellow: #ffc928;
+  --color-sky: #6fd3ff;
+  --color-lilac: #c9a6ff;
+  --color-lilac-tint: #f3ecff;
+
+  /* Fonts: loaded in snippets/custom-fonts.liquid */
+  --font-*: initial;
+  --font-display: "Modak", cursive;
+  --font-body: "Figtree", sans-serif;
+
+  /* Pixel spacing: p-20 is 20px */
+  --spacing: 1px;
+
+  /* Same breakpoints as Dawn */
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 750px;
+  --breakpoint-desktop: 990px;
+
+  /* Layout */
+  --content-width: 1312px;
+  --gutter: clamp(20px, 4.5vw, 64px);
+
+  /* Corners */
+  --radius-card: 40px;
+  --radius-stage: 56px;
+  --radius-pill: 99px;
+
+  /* Easing */
+  --ease-bounce: cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+/* Pixel text sizes: text-20 is 20px */
+@utility text-* {
+  font-size: calc(--value(integer) * 1px);
+}
