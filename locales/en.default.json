@@ -534,6 +534,12 @@
     }
   },
   "custom": {
+    "color_hero": {
+      "picker": "Choose a product",
+      "show": "Show {{ name }}",
+      "pause": "Pause the slideshow",
+      "play": "Play the slideshow"
+    },
     "product_card": {
       "add": "Add +",
       "add_label": "Add {{ product }} to bag",

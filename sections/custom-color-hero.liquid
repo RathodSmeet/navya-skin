@@ -1,0 +1,912 @@
+{%- comment -%}
+  Colour hero: each slide fills the screen with its own colour and shows one product.
+  The slide logic is the custom-color-hero element in assets/custom.js.
+  Without JavaScript, the first slide, the heading and the button still show.
+{%- endcomment -%}
+
+{%- liquid
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+  assign first_slide = section.blocks.first
+  assign is_near_top = false
+  if section.index and section.index < 3
+    assign is_near_top = true
+  endif
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+{%- endstyle -%}
+
+<custom-color-hero
+  class="nv-hero color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding {{ section.settings.custom_class | escape }}"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-speed="{{ section.settings.speed }}"
+  {% if first_slide != blank %}
+    style="--hero-text: {{ first_slide.settings.text_color }};"
+  {% endif %}
+>
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign product = block.settings.product
+      assign image = block.settings.image | default: product.featured_media.preview_image
+      assign loading = 'lazy'
+      assign priority = 'low'
+      if forloop.first and is_near_top
+        assign loading = 'eager'
+        assign priority = 'high'
+      endif
+    -%}
+    <div
+      class="nv-hero__slide{% if forloop.first %} is-active{% endif %}"
+      style="--slide-color: {{ block.settings.background_color }}; --word-color: {{ block.settings.word_color }}; --word-size: {{ block.settings.word_size }};"
+      data-text-color="{{ block.settings.text_color }}"
+      aria-hidden="true"
+      {{ block.shopify_attributes }}
+    >
+      {%- if block.settings.word != blank -%}
+        <span class="nv-hero__word">{{ block.settings.word | escape }}</span>
+      {%- endif -%}
+
+      {%- for number in (1..4) -%}
+        {%- assign shape_id = 'shape_' | append: number -%}
+        {%- assign shape = block.settings[shape_id] -%}
+        {%- if shape != blank and shape != 'none' -%}
+          <span class="nv-hero__shape nv-hero__shape--{{ number }}">
+            {% render 'custom-shape', preset: shape, css_class: 'nv-bob' %}
+          </span>
+        {%- endif -%}
+      {%- endfor -%}
+
+      <div class="nv-hero__product">
+        {%- if image != blank -%}
+          {{
+            image
+            | image_url: width: 1040
+            | image_tag:
+              loading: loading,
+              fetchpriority: priority,
+              widths: '270, 400, 540, 720, 1040',
+              sizes: '(min-width: 1486px) 520px, (min-width: 772px) 35vw, 270px',
+              alt: '',
+              class: 'nv-hero__image'
+          }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'nv-hero__image' }}
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endfor -%}
+
+  <div class="nv-hero__content">
+    <div class="nv-hero__text">
+      {%- if section.settings.heading != blank -%}
+        <{{ heading_tag }} class="nv-hero__heading">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <a class="nv-button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 1 -%}
+      <div class="nv-hero__picker no-js-hidden" role="group" aria-label="{{ 'custom.color_hero.picker' | t }}">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign product = block.settings.product
+            assign image = block.settings.image | default: product.featured_media.preview_image
+            assign slide_name = product.title | default: block.settings.word | escape
+          -%}
+          <button
+            type="button"
+            class="nv-hero__pick"
+            style="--slide-color: {{ block.settings.background_color }};"
+            aria-label="{{ 'custom.color_hero.show' | t: name: slide_name }}"
+            {% if forloop.first %}
+              aria-current="true"
+            {% endif %}
+          >
+            {%- if image != blank -%}
+              {{ image | image_url: width: 120 | image_tag: loading: 'lazy', widths: '60, 120', sizes: '40px', alt: '' }}
+            {%- endif -%}
+          </button>
+        {%- endfor -%}
+        {%- if section.settings.autoplay -%}
+          <button
+            type="button"
+            class="nv-hero__toggle"
+            aria-label="{{ 'custom.color_hero.pause' | t }}"
+            data-pause-label="{{ 'custom.color_hero.pause' | t }}"
+            data-play-label="{{ 'custom.color_hero.play' | t }}"
+          >
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path class="nv-hero__pause-icon" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+              <path class="nv-hero__play-icon" d="M7 4l13 8-13 8z"/>
+            </svg>
+          </button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</custom-color-hero>
+
+{% stylesheet %}
+  .nv-hero {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: clamp(900px, 64vw, 980px);
+    overflow: hidden;
+  }
+
+  /* Slides are stacked. The active one opens as a circle over the previous one. */
+  .nv-hero__slide {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    background: var(--slide-color);
+    clip-path: circle(0% at 50% 45%);
+  }
+
+  .nv-hero__slide.was-active {
+    z-index: 2;
+    clip-path: circle(120% at 50% 45%);
+  }
+
+  .nv-hero__slide.is-active {
+    z-index: 3;
+    clip-path: circle(120% at 50% 45%);
+    transition: clip-path 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  /* Other slides stay out of the page until the script is ready, so their images load later */
+  .nv-hero:not(.is-ready) .nv-hero__slide:not(.is-active) {
+    display: none;
+  }
+
+  .nv-hero__slide:not(.is-active) .nv-bob {
+    animation-play-state: paused;
+  }
+
+  .nv-hero__word {
+    position: absolute;
+    top: clamp(130px, 9vw, 140px);
+    right: 0;
+    left: 0;
+    color: var(--word-color);
+    font-family: var(--font-display);
+    font-size: min(calc(var(--word-size) * 1vw), calc(var(--word-size) * 20px));
+    line-height: 1;
+    letter-spacing: 0;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .nv-hero__product {
+    --width: clamp(270px, 35vw, 520px);
+    position: absolute;
+    top: clamp(110px, 8vw, 116px);
+    left: 52%;
+    width: var(--width);
+    aspect-ratio: 2 / 3;
+    margin-left: calc(var(--width) / -2);
+    rotate: 6deg;
+    translate: calc(var(--pointer-x, 0) * 16px) calc(var(--pointer-y, 0) * 16px);
+    transition: translate 0.35s ease-out;
+  }
+
+  .nv-hero__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .nv-hero__shape {
+    position: absolute;
+    translate: calc(var(--pointer-x, 0) * var(--drift)) calc(var(--pointer-y, 0) * var(--drift));
+    transition: translate 0.35s ease-out;
+  }
+
+  .nv-hero__shape--1 {
+    --drift: 34px;
+    top: 40%;
+    left: 4%;
+    width: clamp(74px, 11vw, 160px);
+  }
+
+  .nv-hero__shape--2 {
+    --drift: -46px;
+    top: 15%;
+    right: 15%;
+    width: clamp(56px, 8vw, 116px);
+  }
+
+  .nv-hero__shape--3 {
+    --drift: 58px;
+    top: 13%;
+    left: 27%;
+    width: clamp(46px, 6vw, 88px);
+  }
+
+  .nv-hero__shape--4 {
+    --drift: -26px;
+    top: 47%;
+    right: 11%;
+    width: clamp(80px, 12vw, 176px);
+  }
+
+  .nv-hero__shape--2 .nv-bob { animation-delay: -1.4s; }
+  .nv-hero__shape--3 .nv-bob { animation-delay: -2.6s; }
+  .nv-hero__shape--4 .nv-bob { animation-delay: -3.5s; }
+
+  .nv-hero__content {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding-inline: var(--gutter);
+    color: var(--hero-text, rgb(var(--color-foreground)));
+    transition: color 0.5s;
+  }
+
+  .nv-hero__text {
+    display: flex;
+    flex: 0 1 430px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .nv-hero__heading {
+    margin: 0;
+    color: inherit;
+    font-family: var(--font-display);
+    font-size: clamp(50px, 5.6vw, 82px);
+    font-weight: 400;
+    line-height: 0.86;
+    letter-spacing: 0;
+  }
+
+  .nv-hero__picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nv-hero__pick {
+    box-sizing: border-box;
+    width: 48px;
+    height: 60px;
+    padding: 4px;
+    border: 4px solid var(--color-white);
+    border-radius: var(--radius-pill);
+    background: var(--slide-color);
+    cursor: pointer;
+    transition: transform 0.25s var(--ease-bounce);
+  }
+
+  .nv-hero__pick[aria-current='true'] {
+    width: 70px;
+  }
+
+  .nv-hero__pick img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .nv-hero__toggle {
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .nv-hero__toggle svg {
+    display: block;
+  }
+
+  .nv-hero__play-icon,
+  .nv-hero__toggle.is-paused .nv-hero__pause-icon {
+    display: none;
+  }
+
+  .nv-hero__toggle.is-paused .nv-hero__play-icon {
+    display: inline;
+  }
+
+  .nv-hero__pick:focus-visible,
+  .nv-hero__toggle:focus-visible {
+    outline: 4px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-white);
+  }
+
+  @media (hover: hover) {
+    .nv-hero__pick:hover {
+      transform: scale(1.08) rotate(-3deg);
+    }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .nv-hero__product {
+      --width: 40vw;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .nv-hero__pick[aria-current='true'] {
+      width: 92px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nv-hero__slide.is-active,
+    .nv-hero__product,
+    .nv-hero__shape,
+    .nv-hero__content,
+    .nv-hero__pick {
+      transition: none;
+    }
+
+    .nv-hero__toggle {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Colour hero",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Skincare in a really good mood"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "info": "Use H1 only if no other H1 is on the page. On the home page, the header logo is already an H1.",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "Shop the happy stuff"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Slides"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Change slides automatically",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Seconds per slide",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "unit": "s",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "info": "Sets the button colours, and the background when there are no slides.",
+      "default": "scheme-2"
+    },
+    {
+      "type": "header",
+      "content": "Padding on desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 70
+    },
+    {
+      "type": "header",
+      "content": "Padding on phones and tablets"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 55
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Extra CSS class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Different image",
+          "info": "Optional. A transparent PNG works best. If empty, the product image is used."
+        },
+        {
+          "type": "text",
+          "id": "word",
+          "label": "Big word",
+          "default": "dewy"
+        },
+        {
+          "type": "range",
+          "id": "word_size",
+          "label": "Word size",
+          "info": "Use a smaller size for longer words.",
+          "min": 20,
+          "max": 40,
+          "step": 1,
+          "unit": "vw",
+          "default": 36
+        },
+        {
+          "type": "header",
+          "content": "Colours"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Background",
+          "default": "#FF7BB5"
+        },
+        {
+          "type": "color",
+          "id": "word_color",
+          "label": "Big word",
+          "default": "#FFC928"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Heading",
+          "info": "Use white on blue and dark ink on the other colours.",
+          "default": "#1E0A3C"
+        },
+        {
+          "type": "header",
+          "content": "Shapes"
+        },
+        {
+          "type": "select",
+          "id": "shape_1",
+          "label": "Left",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "flower-white",
+              "label": "White flower"
+            },
+            {
+              "value": "flower-orange",
+              "label": "Orange flower"
+            },
+            {
+              "value": "flower-blue",
+              "label": "Blue flower"
+            },
+            {
+              "value": "flower-pink",
+              "label": "Pink flower"
+            },
+            {
+              "value": "flower-yellow",
+              "label": "Yellow flower"
+            },
+            {
+              "value": "drop-blue",
+              "label": "Blue drop"
+            },
+            {
+              "value": "drop-sky",
+              "label": "Sky drop"
+            },
+            {
+              "value": "drop-white",
+              "label": "White drop"
+            },
+            {
+              "value": "star-lime",
+              "label": "Lime star"
+            },
+            {
+              "value": "star-yellow",
+              "label": "Yellow star"
+            },
+            {
+              "value": "star-white",
+              "label": "White star"
+            },
+            {
+              "value": "star-orange",
+              "label": "Orange star"
+            },
+            {
+              "value": "smiley",
+              "label": "Smiley"
+            }
+          ],
+          "default": "flower-white"
+        },
+        {
+          "type": "select",
+          "id": "shape_2",
+          "label": "Top right",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "flower-white",
+              "label": "White flower"
+            },
+            {
+              "value": "flower-orange",
+              "label": "Orange flower"
+            },
+            {
+              "value": "flower-blue",
+              "label": "Blue flower"
+            },
+            {
+              "value": "flower-pink",
+              "label": "Pink flower"
+            },
+            {
+              "value": "flower-yellow",
+              "label": "Yellow flower"
+            },
+            {
+              "value": "drop-blue",
+              "label": "Blue drop"
+            },
+            {
+              "value": "drop-sky",
+              "label": "Sky drop"
+            },
+            {
+              "value": "drop-white",
+              "label": "White drop"
+            },
+            {
+              "value": "star-lime",
+              "label": "Lime star"
+            },
+            {
+              "value": "star-yellow",
+              "label": "Yellow star"
+            },
+            {
+              "value": "star-white",
+              "label": "White star"
+            },
+            {
+              "value": "star-orange",
+              "label": "Orange star"
+            },
+            {
+              "value": "smiley",
+              "label": "Smiley"
+            }
+          ],
+          "default": "drop-blue"
+        },
+        {
+          "type": "select",
+          "id": "shape_3",
+          "label": "Top left",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "flower-white",
+              "label": "White flower"
+            },
+            {
+              "value": "flower-orange",
+              "label": "Orange flower"
+            },
+            {
+              "value": "flower-blue",
+              "label": "Blue flower"
+            },
+            {
+              "value": "flower-pink",
+              "label": "Pink flower"
+            },
+            {
+              "value": "flower-yellow",
+              "label": "Yellow flower"
+            },
+            {
+              "value": "drop-blue",
+              "label": "Blue drop"
+            },
+            {
+              "value": "drop-sky",
+              "label": "Sky drop"
+            },
+            {
+              "value": "drop-white",
+              "label": "White drop"
+            },
+            {
+              "value": "star-lime",
+              "label": "Lime star"
+            },
+            {
+              "value": "star-yellow",
+              "label": "Yellow star"
+            },
+            {
+              "value": "star-white",
+              "label": "White star"
+            },
+            {
+              "value": "star-orange",
+              "label": "Orange star"
+            },
+            {
+              "value": "smiley",
+              "label": "Smiley"
+            }
+          ],
+          "default": "star-lime"
+        },
+        {
+          "type": "select",
+          "id": "shape_4",
+          "label": "Right",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "flower-white",
+              "label": "White flower"
+            },
+            {
+              "value": "flower-orange",
+              "label": "Orange flower"
+            },
+            {
+              "value": "flower-blue",
+              "label": "Blue flower"
+            },
+            {
+              "value": "flower-pink",
+              "label": "Pink flower"
+            },
+            {
+              "value": "flower-yellow",
+              "label": "Yellow flower"
+            },
+            {
+              "value": "drop-blue",
+              "label": "Blue drop"
+            },
+            {
+              "value": "drop-sky",
+              "label": "Sky drop"
+            },
+            {
+              "value": "drop-white",
+              "label": "White drop"
+            },
+            {
+              "value": "star-lime",
+              "label": "Lime star"
+            },
+            {
+              "value": "star-yellow",
+              "label": "Yellow star"
+            },
+            {
+              "value": "star-white",
+              "label": "White star"
+            },
+            {
+              "value": "star-orange",
+              "label": "Orange star"
+            },
+            {
+              "value": "smiley",
+              "label": "Smiley"
+            }
+          ],
+          "default": "flower-orange"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Colour hero",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "word": "dewy",
+            "word_size": 36,
+            "background_color": "#FF7BB5",
+            "word_color": "#FFC928",
+            "text_color": "#1E0A3C",
+            "shape_1": "flower-white",
+            "shape_2": "drop-blue",
+            "shape_3": "star-lime",
+            "shape_4": "flower-orange"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "word": "fresh",
+            "word_size": 36,
+            "background_color": "#4B3BFF",
+            "word_color": "#B7F34A",
+            "text_color": "#FFFFFF",
+            "shape_1": "flower-yellow",
+            "shape_2": "star-white",
+            "shape_3": "drop-sky",
+            "shape_4": "flower-pink"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "word": "comfy",
+            "word_size": 30,
+            "background_color": "#FFC928",
+            "word_color": "#FF5A1F",
+            "text_color": "#1E0A3C",
+            "shape_1": "flower-pink",
+            "shape_2": "star-white",
+            "shape_3": "flower-white",
+            "shape_4": "flower-blue"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "word": "fluffy",
+            "word_size": 32,
+            "background_color": "#6FD3FF",
+            "word_color": "#FFFFFF",
+            "text_color": "#1E0A3C",
+            "shape_1": "flower-orange",
+            "shape_2": "star-yellow",
+            "shape_3": "drop-blue",
+            "shape_4": "flower-pink"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "word": "milky",
+            "word_size": 36,
+            "background_color": "#B7F34A",
+            "word_color": "#FF7BB5",
+            "text_color": "#1E0A3C",
+            "shape_1": "flower-blue",
+            "shape_2": "drop-white",
+            "shape_3": "star-orange",
+            "shape_4": "flower-white"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

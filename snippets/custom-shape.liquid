@@ -1,33 +1,55 @@
 {% doc %}
-  A decorative shape: flower, star or drop. Hidden from screen readers.
+  A decorative shape: flower, star, drop or smiley. Hidden from screen readers.
+  Use `preset` for a ready-made shape and colour, or `shape` with your own colours.
 
-  @param {string} [shape] - flower (default), star or drop
+  @param {string} [preset] - For example flower-white, drop-blue, star-lime or smiley
+  @param {string} [shape] - flower (default), star, drop or smiley
   @param {string} [color] - Main colour, any CSS colour. Defaults to white
   @param {string} [center_color] - Middle of the flower. Defaults to yellow
   @param {string} [css_class] - Extra classes, such as an animation
 
   @example
-  {% render 'custom-shape', shape: 'flower', color: '#FF7BB5', css_class: 'nv-spin' %}
+  {% render 'custom-shape', preset: 'flower-pink', css_class: 'nv-spin' %}
 {% enddoc %}
 
 {%- liquid
   assign shape = shape | default: 'flower'
-  assign color = color | default: '#FFFFFF'
-  assign center_color = center_color | default: '#FFC928'
+  assign color = color | default: 'var(--color-white)'
+  assign center_color = center_color | default: 'var(--color-yellow)'
+
+  if preset != blank
+    assign preset_parts = preset | split: '-'
+    assign shape = preset_parts[0]
+    if preset_parts.size > 1
+      assign color = 'var(--color-' | append: preset_parts[1] | append: ')'
+    endif
+    case preset
+      when 'flower-blue'
+        assign center_color = 'var(--color-lime)'
+      when 'flower-pink'
+        assign center_color = 'var(--color-orange)'
+      when 'flower-yellow'
+        assign center_color = 'var(--color-pink)'
+    endcase
+  endif
 -%}
 
 <svg class="nv-shape {{ css_class }}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
   {%- case shape -%}
     {%- when 'star' -%}
-      <path d="M50 2C54 38 62 46 98 50C62 54 54 62 50 98C46 62 38 54 2 50C38 46 46 38 50 2Z" fill="{{ color }}"/>
+      <path d="M50 2C54 38 62 46 98 50C62 54 54 62 50 98C46 62 38 54 2 50C38 46 46 38 50 2Z" style="fill: {{ color }}"/>
     {%- when 'drop' -%}
-      <path d="M50 4C70 34 84 48 84 64a34 34 0 0 1-68 0C16 48 30 34 50 4Z" fill="{{ color }}"/>
+      <path d="M50 4C70 34 84 48 84 64a34 34 0 0 1-68 0C16 48 30 34 50 4Z" style="fill: {{ color }}"/>
       <path d="M32 66a18 18 0 0 0 14 17" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+    {%- when 'smiley' -%}
+      <circle cx="50" cy="50" r="47" style="fill: var(--color-yellow)"/>
+      <g style="fill: var(--color-ink)"><ellipse cx="36" cy="40" rx="6" ry="10"/><ellipse cx="64" cy="40" rx="6" ry="10"/></g>
+      <path d="M24 58Q50 92 76 58" fill="none" style="stroke: var(--color-ink)" stroke-width="7" stroke-linecap="round"/>
     {%- else -%}
-      <g fill="{{ color }}">
+      <g style="fill: {{ color }}">
         <circle cx="76" cy="50" r="20"/><circle cx="63" cy="72.5" r="20"/><circle cx="37" cy="72.5" r="20"/>
         <circle cx="24" cy="50" r="20"/><circle cx="37" cy="27.5" r="20"/><circle cx="63" cy="27.5" r="20"/>
       </g>
-      <circle cx="50" cy="50" r="17" fill="{{ center_color }}"/>
+      <circle cx="50" cy="50" r="17" style="fill: {{ center_color }}"/>
   {%- endcase -%}
 </svg>
