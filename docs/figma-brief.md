@@ -96,7 +96,9 @@ Dawn ships schemes 1 to 5. We change those and add 6 to 9.
 | `nv-rise` | Rises 110px as it scrolls into view | scroll-driven, only where supported |
 | `nv-fly` | Confetti | 0.95s once |
 
-## 2. Data to set up in the store
+## 2. Store data
+
+**Added to the dev store on 25 December 2026.** All fields can be read by the storefront.
 
 ### Product metafields (namespace `custom`)
 
@@ -120,7 +122,7 @@ Steps and ingredients belong to the product, not the section. Otherwise every pr
 
 | Type | Fields |
 |---|---|
-| `ingredient` | `name` (text), `description` (multi-line text), `color` (color), `icon` (file, image) |
+| `ingredient` | `name` (text), `description` (multi-line text), `color` (color), `shape` (single line text with choices: flower, drop, star) |
 | `routine_step` | `title` (text), `text` (multi-line text), `color` (color), `illustration` (single line text with choices: splash, drip, glow) |
 
 ### Products
@@ -134,14 +136,15 @@ Steps and ingredients belong to the product, not the section. Otherwise every pr
 | Oat Milk Wash | ₹449 | Creamy cleanser, 120 ml | Lime / ink / pink |
 
 - Only Dew Serum has a size option.
-- Put all five in a "Bestsellers" collection.
+- All five are in the "Bestsellers" collection (`bestsellers`), sorted by hand.
+- Stock isn't tracked, so nothing sells out by accident. Test the sold-out state separately.
 - Three more products (e.g. a sunscreen, a lip balm and a mask) would make the collection page look fuller. They need bottle art first.
 
-### Files to export from the design
+### Images
 
-- 5 product images as transparent PNGs, 1600 x 2400px
-- 2 extra Dew Serum gallery images: the drop and the aloe plant
-- Decorative SVGs as snippets: flower, star, drop, smiley, 4 mood characters, 3 step illustrations
+- Done, in `docs/product-images`: five products, plus the drop and aloe plant for Dew Serum. Transparent PNGs, 1600 x 2400px
+- Cloud Gel has white stripes, so always show it on a coloured background
+- Still to do: decorative SVGs as snippets: flower, star, drop, smiley, 4 mood characters, 3 step illustrations
 
 ## 3. Sections and build order
 
