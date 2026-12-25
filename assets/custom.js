@@ -142,3 +142,63 @@ if (!customElements.get('custom-marquee')) {
     }
   );
 }
+
+/* ===== custom-shelf-slider ===== */
+if (!customElements.get('custom-shelf-slider')) {
+  customElements.define(
+    'custom-shelf-slider',
+    class CustomShelfSlider extends HTMLElement {
+      connectedCallback() {
+        this.track = this.querySelector('.nv-shelf__track');
+        this.items = Array.from(this.querySelectorAll('.nv-shelf__item'));
+        this.arrowGroup = this.querySelector('.nv-shelf__arrows');
+        this.arrows = Array.from(this.querySelectorAll('.nv-shelf__arrow'));
+        if (!this.track || !this.arrowGroup) {
+          return;
+        }
+
+        this.controller = new AbortController();
+        const { signal } = this.controller;
+        this.arrows.forEach((arrow) => {
+          arrow.addEventListener('click', () => this.move(arrow), { signal });
+        });
+        this.track.addEventListener('scroll', () => this.queueUpdate(), { signal, passive: true });
+        this.resizeObserver = new ResizeObserver(() => this.queueUpdate());
+        this.resizeObserver.observe(this.track);
+      }
+
+      disconnectedCallback() {
+        this.controller?.abort();
+        this.resizeObserver?.disconnect();
+        cancelAnimationFrame(this.frame);
+      }
+
+      move(arrow) {
+        if (arrow.getAttribute('aria-disabled') === 'true') {
+          return;
+        }
+        const step = this.items.length > 1 ? this.items[1].offsetLeft - this.items[0].offsetLeft : this.track.clientWidth;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.track.scrollBy({
+          left: step * Number(arrow.dataset.direction),
+          behavior: reducedMotion ? 'auto' : 'smooth',
+        });
+      }
+
+      queueUpdate() {
+        cancelAnimationFrame(this.frame);
+        this.frame = requestAnimationFrame(() => this.updateArrows());
+      }
+
+      updateArrows() {
+        const { scrollLeft, scrollWidth, clientWidth } = this.track;
+        const furthest = scrollWidth - clientWidth;
+        this.arrowGroup.hidden = furthest <= 1;
+        this.arrows.forEach((arrow) => {
+          const isAtEnd = arrow.dataset.direction === '1' ? scrollLeft >= furthest - 1 : scrollLeft <= 1;
+          arrow.setAttribute('aria-disabled', String(isAtEnd));
+        });
+      }
+    }
+  );
+}

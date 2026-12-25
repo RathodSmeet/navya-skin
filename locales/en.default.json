@@ -549,6 +549,12 @@
       "add_label": "Add {{ product }} to bag",
       "choose_option": "Choose {{ option }}",
       "for_product": "for {{ product }}"
+    },
+    "shelf": {
+      "previous": "Previous products",
+      "next": "Next products",
+      "view_all": "View all",
+      "in_collection": "in {{ collection }}"
     }
   }
 }

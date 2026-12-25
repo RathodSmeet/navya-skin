@@ -30,6 +30,7 @@
 
 /* Pill button. Colours come from the section's colour scheme. */
 .nv-button {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
