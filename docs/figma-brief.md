@@ -151,7 +151,7 @@ Steps and ingredients belong to the product, not the section. Otherwise every pr
 | # | Section | Design ref | Template | Complexity | Status |
 |---|---|---|---|---|---|
 | 0 | Theme setup (tokens, fonts, schemes, build) | all | all | medium | built |
-| 1 | Product card (snippet) | Home, "Shelf party" | all | medium | pending |
+| 1 | Product card (snippet) | Home, "Shelf party" | all | medium | built |
 | 2 | Colour hero | Home, top | home | high | pending |
 | 3 | Marquee | Home and Product | all | low | pending |
 | 4 | Shelf slider | Home, "Shelf party" | home | medium | pending |
@@ -185,15 +185,19 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 
 **Look:** coloured card with 40px corners. A slowly turning flower sits behind the product image. Title, note, price and an "Add +" pill below. The image tilts 9 degrees and grows 10% on hover.
 
-**Parameters:** `product` (required), `heading_tag`, `loading`, `sizes`.
+**Parameters:** `product` and `section_id` (both required), `heading_tag`, `loading`, `sizes`.
 
 **Behaviour**
-- One available variant: "Add +" adds it to the cart.
-- Several variants: the button becomes "Choose size" and links to the product.
+- One variant: "Add +" adds it to the cart.
+- Several variants: the button becomes "Choose size" and links to the product. The word comes from the option's name.
 - Sold out: disabled button labelled "Sold out".
 - Compare-at price shown when set. Prices always use the `money` filter.
 
-**Risks:** if the colour metafields are blank, use yellow with ink text.
+**Build notes**
+- Uses Dawn's `product-form` element for the cart drawer, loading state and errors. The section must load `product-form.js`.
+- With no colour metafields, the card is yellow with ink text.
+- `snippets/custom-shape.liquid` draws the flower. It also has a star and a drop for later sections.
+- Checked in the store at 1440px and 390px. Adding, errors and keyboard focus were tested outside the store, because it is behind a password.
 
 ## Colour hero
 **File:** `sections/custom-color-hero.liquid`. **Scheme:** 2
