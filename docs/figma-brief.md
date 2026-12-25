@@ -152,7 +152,7 @@ Steps and ingredients belong to the product, not the section. Otherwise every pr
 |---|---|---|---|---|---|
 | 0 | Theme setup (tokens, fonts, schemes, build) | all | all | medium | built |
 | 1 | Product card (snippet) | Home, "Shelf party" | all | medium | built |
-| 2 | Colour hero | Home, top | home | high | pending |
+| 2 | Colour hero | Home, top | home | high | built |
 | 3 | Marquee | Home and Product | all | low | pending |
 | 4 | Shelf slider | Home, "Shelf party" | home | medium | pending |
 | 5 | Skin moods | Home, "How is your skin feeling?" | home | medium | pending |
@@ -200,26 +200,31 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 - Checked in the store at 1440px and 390px. Adding, errors and keyboard focus were tested outside the store, because it is behind a password.
 
 ## Colour hero
-**File:** `sections/custom-color-hero.liquid`. **Scheme:** 2
+**File:** `sections/custom-color-hero.liquid`. **Scheme:** 2. **Script:** `custom-color-hero` in `assets/custom.js`
 
-**Look:** full-width stage, 920px tall at 1440. A giant word sits behind a tilted product. Four shapes float around it and follow the pointer. Heading and button at bottom left, product picker and pause button at bottom right. On phones, the product sits above the text.
+**Look:** full-width stage, 922px tall at 1440. A giant word sits behind a tilted product. Four shapes float around it and follow the pointer. Heading and button at bottom left, product picker and pause button at bottom right. On phones, the product sits above the text.
 
-**Settings:** `heading`, `heading_tag` (h1, h2), `button_label`, `button_link`, `autoplay` (checkbox), `speed` (range 3 to 8 seconds, step 1, default 4).
+**Settings:** `heading`, `heading_tag` (h1, h2), `button_label`, `button_link`, `autoplay`, `speed` (3 to 8 seconds, default 4). Padding defaults to 0 at the top and 70px at the bottom (55px on phones).
 
 **Blocks:** `slide`, up to 6
-- `product` (product), `image` (image_picker, falls back to the product image)
-- `word` (text), `word_size` (range 20 to 40, step 1, in vw)
-- `background_color`, `word_color`, `text_color` (color)
-- `shape_1` to `shape_4` (select)
+- `product`, `image` (falls back to the product image)
+- `word`, `word_size` (20 to 40, in vw)
+- `background_color`, `word_color`, `text_color`
+- `shape_1` to `shape_4`: ready-made shape and colour, such as `flower-white`
 
 **Behaviour**
 - Changing slide opens the new colour as a circle from the centre, over 0.9s.
-- Autoplay stops when the visitor uses the picker, presses pause, prefers reduced motion or leaves the tab.
-- The first image loads eagerly with high priority. The others are lazy.
+- Autoplay stops when the visitor uses the picker or presses pause, and waits while the tab is hidden.
+- With reduced motion on, slides change only by hand, without animation.
+- Without JavaScript, the first slide, heading and button still show.
 
-**Risks**
-- Dawn makes the header logo an `<h1>` on the home page. The hero heading therefore defaults to `h2`, or the page would have two.
-- Long words overflow, so `word_size` is set per slide. "dewy" uses 36, "comfy" 30 and "fluffy" 32.
+**Build notes**
+- The heading defaults to `h2`, because Dawn makes the header logo an `h1` on the home page.
+- Word sizes: "dewy", "fresh" and "milky" use 36, "fluffy" 32 and "comfy" 30.
+- The shape lists include the colour, instead of eight separate settings.
+- The product is wider on tablets (40vw), because the design left a gap there.
+- Checked in the store at 1440px and 390px. Controls, autoplay, keyboard, reduced motion and the 900px layout were tested outside the store.
+- To do with the header: the hero's top space is meant for the floating header.
 
 ## Marquee
 **File:** `sections/custom-marquee.liquid`. **Scheme:** 9
