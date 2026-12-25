@@ -153,7 +153,7 @@ Steps and ingredients belong to the product, not the section. Otherwise every pr
 | 0 | Theme setup (tokens, fonts, schemes, build) | all | all | medium | built |
 | 1 | Product card (snippet) | Home, "Shelf party" | all | medium | built |
 | 2 | Colour hero | Home, top | home | high | built |
-| 3 | Marquee | Home and Product | all | low | pending |
+| 3 | Marquee | Home and Product | all | low | built |
 | 4 | Shelf slider | Home, "Shelf party" | home | medium | pending |
 | 5 | Skin moods | Home, "How is your skin feeling?" | home | medium | pending |
 | 6 | Ingredient bubbles | Home, "Poke the good stuff" | home | medium | pending |
@@ -227,16 +227,26 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 - To do with the header: the hero's top space is meant for the floating header.
 
 ## Marquee
-**File:** `sections/custom-marquee.liquid`. **Scheme:** 9
+**File:** `sections/custom-marquee.liquid`. **Scheme:** 9. **Script:** `custom-marquee` in `assets/custom.js` (pause button only)
 
-**Look:** one line of moving text with flowers between the words. Used three times: tilted under the hero, straight and reversed on Home, straight on Product.
+**Look:** one line of moving text with shapes between the words. Used three times:
 
-**Settings:** `font` (display, body), `tilt` (range -3 to 3, step 0.5), `reverse` (checkbox), `speed` (range 10 to 60 seconds, step 2, default 26), `overlap_above` (checkbox).
-Padding defaults to 0 here. The strip has its own inner padding.
+| Place | Words | Setup |
+|---|---|---|
+| Home, under the hero | Cleanse, Treat, Moisturise, Dance a bit | Lime word colour, tilt -1.5, overlap on |
+| Home, above the FAQ | No added fragrance, Free shipping over ₹999, Patch test first | Scheme 4, plain font, left to right |
+| Product | Drip, Press, Glow, Repeat | Scheme 3 |
 
-**Blocks:** `item`: `text`, `shape` (select).
+**Settings:** `font` (display, body), `speed` (10 to 60 seconds, default 26), `reverse`, `tilt` (-3 to 3), `overlap_above`, `word_color` (optional). Padding defaults to 0, because the strip has its own inner space.
 
-**Notes:** the repeated copy is `aria-hidden`. No JavaScript.
+**Blocks:** `word`, up to 8: `text`, `shape`.
+
+**Build notes**
+- The words repeat until the strip is wider than a large screen. The time grows with the number of repeats, so the pace stays the same.
+- Only the first copy is read by screen readers.
+- It pauses on hover and stays still with reduced motion. A pause button appears when reached by keyboard.
+- `word_color` was added because the design has lime words on ink, while scheme 9 has white text.
+- The hero now has `isolation: isolate`, so the marquee can sit on top of it.
 
 ## Shelf slider
 **File:** `sections/custom-shelf-slider.liquid`. **Scheme:** 5. Scalloped top.
