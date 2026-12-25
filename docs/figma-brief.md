@@ -154,7 +154,7 @@ Steps and ingredients belong to the product, not the section. Otherwise every pr
 | 1 | Product card (snippet) | Home, "Shelf party" | all | medium | built |
 | 2 | Colour hero | Home, top | home | high | built |
 | 3 | Marquee | Home and Product | all | low | built |
-| 4 | Shelf slider | Home, "Shelf party" | home | medium | pending |
+| 4 | Shelf slider | Home, "Shelf party" | home | medium | built |
 | 5 | Skin moods | Home, "How is your skin feeling?" | home | medium | pending |
 | 6 | Ingredient bubbles | Home, "Poke the good stuff" | home | medium | pending |
 | 7 | Squish slider | Home, "Squish, rub, gone" | home | medium | pending |
@@ -249,15 +249,22 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 - The hero now has `isolation: isolate`, so the marquee can sit on top of it.
 
 ## Shelf slider
-**File:** `sections/custom-shelf-slider.liquid`. **Scheme:** 5. Scalloped top.
+**File:** `sections/custom-shelf-slider.liquid`. **Scheme:** 5. Scalloped top. **Script:** `custom-shelf-slider` in `assets/custom.js` (arrows only)
 
 **Look:** big heading, round arrow buttons, a row of product cards that runs off the right edge.
 
-**Settings:** `heading`, `heading_tag`, `collection` (collection), `limit` (range 4 to 12, step 1, default 8).
+**Settings:** `heading`, `heading_tag` (h2, h3), `collection`, `limit` (4 to 12, default 8), `show_view_all` (off). Padding defaults to 90 and 130 on desktop, 50 and 70 on phones.
 
-**Behaviour:** CSS scroll-snap. Arrows scroll by one card and are disabled at each end. The row can be reached and scrolled by keyboard.
+**Behaviour**
+- CSS scroll-snap. Arrows move one card and turn off at each end. Both hide when every card fits.
+- The row can be scrolled by keyboard.
+- An empty collection shows nothing in the store, and four sample cards in the theme editor.
 
 **Reuse:** Product card.
+
+**Build notes**
+- On phones, "Choose size" sits under the price, because both don't fit on one line.
+- Checked in the store at 1440px and 390px. Arrows, keyboard, reduced motion, and the 900px and 1920px layouts were tested outside the store.
 
 ## Skin moods
 **File:** `sections/custom-skin-moods.liquid`. **Scheme:** 1
