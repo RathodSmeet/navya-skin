@@ -115,3 +115,4 @@ Use `--nodelete` when pushing to a theme that already exists, so files that are 
 Add a line for each real error: **Error**, **Cause**, **Fix**.
 
 - **Error:** Marquee words looked faded, and the word colour was ignored. **Cause:** Dawn sets `color` to 75% of the text colour on every `.color-scheme-N` element, with the same specificity as one class. **Fix:** set text colour on a child element, or use two classes when it sits on the scheme element itself.
+- **Error:** `.nv-container` started 64px too far right. **Cause:** Dawn sets `box-sizing: inherit` on everything, outside any layer, so it beats `box-sizing` in our layered CSS. **Fix:** assume every box is `border-box`, and include padding in `max-width`.

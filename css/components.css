@@ -1,8 +1,7 @@
 /* Reusable pieces used by more than one section */
 
 .nv-container {
-  box-sizing: content-box;
-  max-width: var(--content-width);
+  max-width: calc(var(--content-width) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
