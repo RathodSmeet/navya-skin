@@ -1,0 +1,112 @@
+{% doc %}
+  The Navya Skin product card, used by every custom section.
+  Colours, note and flower come from the product's custom metafields.
+
+  The section must load product-form.js once for "Add +" to open the cart drawer.
+  Without JavaScript, the form still adds the product and opens the cart page.
+
+  @param {product} product - The product to show
+  @param {string} section_id - Keeps form IDs unique when a product appears twice on a page
+  @param {string} [heading_tag] - h2, h3 (default) or h4
+  @param {string} [loading] - lazy (default) or eager
+  @param {string} [sizes] - The image sizes attribute
+
+  @example
+  {% render 'custom-product-card', product: product, section_id: section.id %}
+{% enddoc %}
+
+{%- liquid
+  assign heading_tag = heading_tag | default: 'h3'
+  assign loading = loading | default: 'lazy'
+  assign sizes = sizes | default: '(min-width: 990px) 320px, 264px'
+  assign fields = product.metafields.custom
+  assign card_color = fields.card_color.value | default: '#FFC928'
+  assign text_color = fields.card_text_color.value | default: '#1E0A3C'
+  assign flower_color = fields.flower_color.value | default: '#FFFFFF'
+  assign image = product.featured_media.preview_image
+  assign variant = product.selected_or_first_available_variant
+  assign form_id = 'custom-card-' | append: section_id | append: '-' | append: product.id
+  assign title = product.title | escape
+
+  assign show_options_link = false
+  if product.variants.size > 1 or product.requires_selling_plan
+    assign show_options_link = true
+  endif
+
+  assign price = product.price | money
+  if product.price_varies
+    assign price = 'products.product.price.from_price_html' | t: price: price
+  endif
+-%}
+
+<article class="nv-card" style="--card-color: {{ card_color }}; --card-text: {{ text_color }};">
+  {% render 'custom-shape', shape: 'flower', color: flower_color, center_color: card_color, css_class: 'nv-card__flower nv-spin' %}
+
+  <div class="nv-card__media">
+    {%- if image != blank -%}
+      {%- assign image_alt = image.alt | default: product.title -%}
+      {{
+        image
+        | image_url: width: 800
+        | image_tag: loading: loading, sizes: sizes, widths: '200, 300, 400, 600, 800', alt: image_alt, class: 'nv-card__image'
+      }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'nv-card__image' }}
+    {%- endif -%}
+  </div>
+
+  <{{ heading_tag }} class="nv-title">
+    <a class="nv-card__link" href="{{ product.url }}">{{ title }}</a>
+  </{{ heading_tag }}>
+
+  {%- if fields.short_note != blank -%}
+    <p class="nv-card__note">{{ fields.short_note.value | escape }}</p>
+  {%- endif -%}
+
+  <div class="nv-card__footer">
+    <div class="nv-card__price">
+      {%- if product.compare_at_price > product.price -%}
+        <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+        <s>{{ product.compare_at_price | money }}</s>
+        <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+      {%- endif -%}
+      <span>{{ price }}</span>
+    </div>
+
+    {%- if product.available == false -%}
+      <button type="button" class="nv-button nv-card__button" disabled>
+        {{ 'products.product.sold_out' | t }}
+      </button>
+    {%- elsif show_options_link -%}
+      {%- liquid
+        assign choose_text = 'products.product.choose_options' | t
+        if product.options.size == 1
+          assign option_name = product.options.first | downcase | escape
+          assign choose_text = 'custom.product_card.choose_option' | t: option: option_name
+        endif
+      -%}
+      <a class="nv-button nv-card__button" href="{{ product.url }}">
+        {{- choose_text -}}
+        <span class="visually-hidden">{{ 'custom.product_card.for_product' | t: product: title }}</span>
+      </a>
+    {%- else -%}
+      <product-form class="nv-card__form">
+        {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+          <input type="hidden" name="id" value="{{ variant.id }}">
+          <button
+            type="submit"
+            name="add"
+            class="nv-button nv-card__button"
+            aria-label="{{ 'custom.product_card.add_label' | t: product: title }}"
+          >
+            <span>{{ 'custom.product_card.add' | t }}</span>
+            {%- render 'loading-spinner' -%}
+          </button>
+        {%- endform -%}
+        <div class="nv-card__error product-form__error-message-wrapper" role="alert" hidden>
+          <span class="product-form__error-message"></span>
+        </div>
+      </product-form>
+    {%- endif -%}
+  </div>
+</article>

@@ -532,5 +532,13 @@
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Send on (optional)"
     }
+  },
+  "custom": {
+    "product_card": {
+      "add": "Add +",
+      "add_label": "Add {{ product }} to bag",
+      "choose_option": "Choose {{ option }}",
+      "for_product": "for {{ product }}"
+    }
   }
 }

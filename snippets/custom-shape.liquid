@@ -1,0 +1,33 @@
+{% doc %}
+  A decorative shape: flower, star or drop. Hidden from screen readers.
+
+  @param {string} [shape] - flower (default), star or drop
+  @param {string} [color] - Main colour, any CSS colour. Defaults to white
+  @param {string} [center_color] - Middle of the flower. Defaults to yellow
+  @param {string} [css_class] - Extra classes, such as an animation
+
+  @example
+  {% render 'custom-shape', shape: 'flower', color: '#FF7BB5', css_class: 'nv-spin' %}
+{% enddoc %}
+
+{%- liquid
+  assign shape = shape | default: 'flower'
+  assign color = color | default: '#FFFFFF'
+  assign center_color = center_color | default: '#FFC928'
+-%}
+
+<svg class="nv-shape {{ css_class }}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  {%- case shape -%}
+    {%- when 'star' -%}
+      <path d="M50 2C54 38 62 46 98 50C62 54 54 62 50 98C46 62 38 54 2 50C38 46 46 38 50 2Z" fill="{{ color }}"/>
+    {%- when 'drop' -%}
+      <path d="M50 4C70 34 84 48 84 64a34 34 0 0 1-68 0C16 48 30 34 50 4Z" fill="{{ color }}"/>
+      <path d="M32 66a18 18 0 0 0 14 17" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+    {%- else -%}
+      <g fill="{{ color }}">
+        <circle cx="76" cy="50" r="20"/><circle cx="63" cy="72.5" r="20"/><circle cx="37" cy="72.5" r="20"/>
+        <circle cx="24" cy="50" r="20"/><circle cx="37" cy="27.5" r="20"/><circle cx="63" cy="27.5" r="20"/>
+      </g>
+      <circle cx="50" cy="50" r="17" fill="{{ center_color }}"/>
+  {%- endcase -%}
+</svg>
