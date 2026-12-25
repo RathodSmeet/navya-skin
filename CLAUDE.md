@@ -1,0 +1,113 @@
+# Project: Navya Skin
+
+Concept Shopify store, built as a portfolio project. Dawn fork (checked against Dawn 16.2.0), Online Store 2.0, Tailwind CSS v4.
+Nothing in the store is for sale. Keep the "concept store" line in the footer.
+
+## Source of truth
+
+| What | Where |
+|---|---|
+| Design | Design canvas: https://claude.ai/artifact/1SkAyLmz9PJ7Nk5pUmehUc (Home, Product, and a phone version of each) |
+| Figma file | [ADD LINK once the design is rebuilt in Figma] |
+| Section plans and status | `docs/figma-brief.md` |
+| Dev store | sr-development.myshopify.com |
+
+If the code and the design disagree, the design wins, unless the section's brief records a deviation.
+Never commit the store password, API tokens or customer data.
+
+## Two modes, never mixed
+
+- **Development (default):** plan and build. No audits.
+- **QA:** only when asked for in words such as "QA the homepage". QA reports; it does not build.
+
+A finished section is `built`. Only a QA run can move it to `passed` or `blocked`.
+
+## How a section gets built
+
+1. Read its entry in `docs/figma-brief.md` and look at the design.
+2. Offer 3 options that differ in structure. Wait for a choice.
+3. Propose the full schema. Wait for approval.
+4. Build it, loading only the skills it needs.
+5. Check it on the storefront at 1440px, 900px and 390px. Use every control once. No console errors.
+6. Mark it `built` in the brief, with any deviations.
+
+If step 5 can't be done, say so and leave the section marked `pending`.
+
+## Which skills to load
+
+| Task | Skills |
+|---|---|
+| Any section | shopify-liquid, tailwind-css |
+| Has images or fonts | + performance |
+| Has movement or controls | + shopify-javascript, ada-accessibility |
+| Has headings, links or FAQ | + seo |
+
+## File rules
+
+- Our files start with `custom-`: `sections/custom-*.liquid`, `snippets/custom-*.liquid`.
+- All our JavaScript goes in `assets/custom.js`, as guarded custom elements.
+- CSS source is in `css/`. `assets/application.css.liquid` is generated: never edit it.
+- Don't edit Dawn's own section, snippet or JS files. To change one, copy it to a `custom-` file. Allowed edits: `layout/theme.liquid` (load our CSS and JS), `config/`, `locales/`, and the heading rules in `assets/base.css`.
+- Don't write content into `templates/*.json` by hand. Add sections and content in the theme editor, then pull the result with `shopify theme pull`.
+
+## Decisions for this project
+
+| Topic | Decision |
+|---|---|
+| Product cards | One card, `snippets/custom-product-card.liquid`, used in all our sections. Dawn's card stays on Dawn's own pages. |
+| Text | Fixed text uses translation keys in `locales/en.default.json`. Editable copy lives in section settings. Schema labels are plain English. |
+| Backgrounds | Every section has a `color_scheme` setting. Exact brand colours are schemes 1 to 9 (see the brief). |
+| Sliders | Product rows use CSS scroll-snap, and the hero uses our own element. Swiper 11 only if a later section needs it. |
+| Fonts | Modak and Figtree, self-hosted WOFF2, preloaded, `font-display: swap`. |
+| Main breakpoint | 990px (`max-width: 989px` for mobile). |
+
+## Liquid checklist
+
+- `image_url` always has a `width`. Never use `img_url`.
+- Images also need `widths`, `sizes`, `alt` and a quoted `loading` value.
+- No brackets or ternaries in conditions. Nest `if` tags instead.
+- Use `render`, never `include`. Pass in every variable the snippet needs.
+- Don't put a filter chain inside a named parameter. Assign it to a variable first.
+- Never write a live Liquid tag inside a comment.
+- `{% stylesheet %}` can't contain Liquid. Settings-driven CSS goes in `{% style %}`.
+- Every block root has `{{ block.shopify_attributes }}`.
+- A `color_scheme` class always goes with Dawn's `gradient` class.
+- Dawn hides empty `div`, `p` and heading elements. Draw decorative shapes with SVG or pseudo-elements.
+
+## Schema checklist
+
+- Every section has a colour scheme, four padding settings, `custom_class` and a preset.
+- Ranges: `(max - min)` and `(default - min)` divide evenly by `step`, with no more than 101 steps.
+- Before changing a range that already has saved values, pull and check those values.
+- Every setting is used in the markup.
+
+## CSS lessons
+
+- Import our CSS files inside `layer(base|components|utilities)`. CSS outside a layer beats every Tailwind utility.
+- Rich text settings output their own `<p>` tags. Style those with a scoped rule, not a class on the wrapper.
+- Check a font's real file type before writing `format()`, because Shopify may convert uploads.
+- Keep desktop layout and desktop padding on the same breakpoint, and always check around 900px.
+
+## Motion rules
+
+- Everything stops under `prefers-reduced-motion: reduce`, including timers.
+- The hero has a pause button.
+- Animate only `transform`, `translate`, `opacity` and `clip-path`. Small exceptions: the bubble `border-radius` and the mood panels' `flex-grow`.
+- Content is fully visible without JavaScript. Nothing waits for an animation to appear.
+
+## Commands
+
+```bash
+npm run build                                  # Tailwind watcher (added in the setup step)
+shopify theme dev --store sr-development.myshopify.com         # local preview at http://127.0.0.1:9292
+shopify theme check                            # before each commit
+shopify theme push --unpublished               # upload as a new, unpublished theme
+```
+
+Use `--nodelete` when pushing to a theme that already exists, so files that are only on the store aren't removed.
+
+## Error log
+
+Add a line for each real error: **Error**, **Cause**, **Fix**.
+
+_(empty)_

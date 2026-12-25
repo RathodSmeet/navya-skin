@@ -1,0 +1,379 @@
+# Navya Skin: project brief
+
+| | |
+|---|---|
+| **Project** | Navya Skin, a concept skincare store for a portfolio |
+| **Design** | https://claude.ai/artifact/1SkAyLmz9PJ7Nk5pUmehUc |
+| **Figma** | [ADD LINK AND FILE KEY]. Until then, "Design ref" below replaces the Figma node ID |
+| **Dev store** | sr-development.myshopify.com |
+| **In scope** | Home and product templates, header, footer, cart drawer |
+| **Not designed yet** | Collection, cart page, search, 404. These use Dawn with our colours and fonts |
+| **Design widths** | 1440px and 390px |
+
+Schema plans are drafts. Each one is confirmed before its section is built.
+
+## 1. Design tokens
+
+### Colours
+
+| Name | Hex | Variable | Contrast with ink | Contrast with white |
+|---|---|---|---|---|
+| Ink | `#1E0A3C` | `--color-ink` | n/a | 18.0 |
+| White | `#FFFFFF` | `--color-white` | 18.0 | n/a |
+| Pink | `#FF7BB5` | `--color-pink` | 7.5 | 2.4 |
+| Blue | `#4B3BFF` | `--color-blue` | 2.9 | 6.2 |
+| Lime | `#B7F34A` | `--color-lime` | 13.7 | 1.3 |
+| Orange | `#FF5A1F` | `--color-orange` | 5.8 | 3.1 |
+| Yellow | `#FFC928` | `--color-yellow` | 11.7 | 1.5 |
+| Sky | `#6FD3FF` | `--color-sky` | 10.7 | 1.7 |
+| Lilac | `#C9A6FF` | `--color-lilac` | 8.9 | 2.0 |
+| Lilac tint | `#F3ECFF` | `--color-lilac-tint` | accordions only | |
+
+**Text rules**
+- White text only on blue or ink. Every other colour takes ink text.
+- Orange text on white is for headings of 24px and up only.
+
+### Colour schemes (Theme settings > Colors)
+
+| Scheme | Background | Text | Button | Button label |
+|---|---|---|---|---|
+| scheme-1 | White | Ink | Ink | White |
+| scheme-2 | Pink | Ink | Ink | White |
+| scheme-3 | Blue | White | Lime | Ink |
+| scheme-4 | Lime | Ink | Ink | White |
+| scheme-5 | Orange | Ink | Ink | White |
+| scheme-6 | Yellow | Ink | Ink | White |
+| scheme-7 | Sky | Ink | Ink | White |
+| scheme-8 | Lilac | Ink | Ink | White |
+| scheme-9 | Ink | White | Lime | Ink |
+
+Dawn ships schemes 1 to 5. We change those and add 6 to 9.
+
+### Type
+
+| Use | Font | Desktop | Phone | Line height |
+|---|---|---|---|---|
+| Hero word | Modak 400 | 30vw to 36vw, by word length | same | 1 |
+| Product title | Modak 400 | 158px | 84px | 0.78 |
+| Section heading | Modak 400 | 130px | 54px | 0.86 |
+| Hero heading | Modak 400 | 81px | 50px | 0.86 |
+| Card title | Modak 400 | 48px | 36px | 0.92 |
+| Body | Figtree 500 | 18px | 18px | 1.45 |
+| Lead text | Figtree 600 | 20 to 22px | same | 1.45 |
+| Buttons and prices | Figtree 800 to 900 | 18 to 46px | same | 1 to 1.45 |
+
+- Variables: `--font-display: "Modak", "Baloo 2", cursive` and `--font-body: "Figtree", sans-serif`.
+- Modak has one weight. Always set `font-weight: 400`, so the browser doesn't fake a bold.
+- Setup step: look for both fonts in the theme editor's font picker first. If either is missing, self-host it.
+- Check that the ₹ sign displays correctly in Figtree on a real phone.
+
+### Spacing, shape and layout
+
+| Token | Desktop | Phone |
+|---|---|---|
+| Side gutter | 64px | 20px |
+| Section padding | 130px | 70px |
+| Content width | 1312px (1440 - 2 x 64) | full |
+| Card corners | 40 to 44px | same |
+| Gallery corners | 56px | same |
+| Buttons | 99px (pill) | same |
+| Grid gap | 14 to 16px | same |
+
+- Our sections use one container class: 1312px of content plus the gutter.
+- Dawn's `page_width`: set to **1400**. Dawn adds 50px inside each edge, so its content is 1300px wide. 1400 already fits Dawn's range, so the schema doesn't change.
+
+### Motion
+
+| Name | What it does | Timing |
+|---|---|---|
+| `nv-bob` | Floats up 22px and rocks | 5s loop |
+| `nv-spin` | Full turn | 16s loop |
+| `nv-wig` | Rocks 4 degrees each way | 2.6s loop |
+| `nv-blink` | Character eyes blink | 4.2s loop |
+| `nv-jelly` | Bubble outline wobbles | 6s loop |
+| `nv-slide` | Marquee, moves by half its width | 26s loop, pauses on hover |
+| `nv-pop` | Item bounces in | 0.7s once |
+| `nv-rise` | Rises 110px as it scrolls into view | scroll-driven, only where supported |
+| `nv-fly` | Confetti | 0.95s once |
+
+## 2. Data to set up in the store
+
+### Product metafields (namespace `custom`)
+
+| Key | Type | Used by |
+|---|---|---|
+| `short_note` | Single line text | Card, for example "Niacinamide and aloe, 30 ml" |
+| `card_color` | Color | Card background |
+| `card_text_color` | Color | Card text (white on blue, otherwise ink) |
+| `flower_color` | Color | Shape behind the card image |
+| `skin_type` | Single line text (list) | Product chips, future filters |
+| `concern` | Single line text (list) | Future filters |
+| `benefits` | Single line text (list) | Product chips |
+| `ingredients` | Metaobject reference (list): `ingredient` | "What is in there?" |
+| `full_ingredients` | Multi-line text | Accordion |
+| `steps` | Metaobject reference (list): `routine_step` | "Three moves, done" |
+| `pairs_with` | Product reference (list) | "Bring a friend" |
+
+Steps and ingredients belong to the product, not the section. Otherwise every product would show Dew Serum's content.
+
+### Metaobjects
+
+| Type | Fields |
+|---|---|
+| `ingredient` | `name` (text), `description` (multi-line text), `color` (color), `icon` (file, image) |
+| `routine_step` | `title` (text), `text` (multi-line text), `color` (color), `illustration` (single line text with choices: splash, drip, glow) |
+
+### Products
+
+| Product | Price | Note | Card / text / flower |
+|---|---|---|---|
+| Dew Serum | ₹649 (30 ml), ₹949 (50 ml) | Niacinamide and aloe, 30 ml | Pink / ink / white |
+| Soft Reset | ₹399 | Low-foam cleanser, 100 ml | Blue / white / yellow |
+| Barrier Cream | ₹749 | Ceramides and squalane, 50 g | Yellow / ink / orange |
+| Cloud Gel | ₹549 | Oil-free moisturiser, 60 ml | Sky / ink / blue |
+| Oat Milk Wash | ₹449 | Creamy cleanser, 120 ml | Lime / ink / pink |
+
+- Only Dew Serum has a size option.
+- Put all five in a "Bestsellers" collection.
+- Three more products (e.g. a sunscreen, a lip balm and a mask) would make the collection page look fuller. They need bottle art first.
+
+### Files to export from the design
+
+- 5 product images as transparent PNGs, 1600 x 2400px
+- 2 extra Dew Serum gallery images: the drop and the aloe plant
+- Decorative SVGs as snippets: flower, star, drop, smiley, 4 mood characters, 3 step illustrations
+
+## 3. Sections and build order
+
+| # | Section | Design ref | Template | Complexity | Status |
+|---|---|---|---|---|---|
+| 0 | Theme setup (tokens, fonts, schemes, build) | all | all | medium | pending |
+| 1 | Product card (snippet) | Home, "Shelf party" | all | medium | pending |
+| 2 | Colour hero | Home, top | home | high | pending |
+| 3 | Marquee | Home and Product | all | low | pending |
+| 4 | Shelf slider | Home, "Shelf party" | home | medium | pending |
+| 5 | Skin moods | Home, "How is your skin feeling?" | home | medium | pending |
+| 6 | Ingredient bubbles | Home, "Poke the good stuff" | home | medium | pending |
+| 7 | Squish slider | Home, "Squish, rub, gone" | home | medium | pending |
+| 8 | FAQ | Home, "Ask away" | home | low | pending |
+| 9 | Product stage | Product, top | product | high | pending |
+| 10 | Product steps | Product, "Three moves, done" | product | medium | pending |
+| 11 | Product ingredients | Product, "What is in there?" | product | low | pending |
+| 12 | Pairs with | Product, "Bring a friend" | product | low | pending |
+| 13 | Header | all pages, top | all | medium | pending |
+| 14 | Footer and wordmark | all pages, bottom | all | medium | pending |
+| 15 | Cart drawer | not designed | all | medium | pending |
+
+### Settings every section has
+
+| Setting | Type | Default |
+|---|---|---|
+| `color_scheme` | color_scheme | per section |
+| `padding_top`, `padding_bottom` | range, 0 to 150, step 5 | 130 |
+| `padding_top_mobile`, `padding_bottom_mobile` | range, 0 to 150, step 5 | 70 |
+| `custom_class` | text | blank |
+
+Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scallop_color` (color, the colour of the section above). The entries below list only extra settings.
+
+---
+
+## Product card
+**File:** `snippets/custom-product-card.liquid`
+
+**Look:** coloured card with 40px corners. A slowly turning flower sits behind the product image. Title, note, price and an "Add +" pill below. The image tilts 9 degrees and grows 10% on hover.
+
+**Parameters:** `product` (required), `heading_tag`, `loading`, `sizes`.
+
+**Behaviour**
+- One available variant: "Add +" adds it to the cart.
+- Several variants: the button becomes "Choose size" and links to the product.
+- Sold out: disabled button labelled "Sold out".
+- Compare-at price shown when set. Prices always use the `money` filter.
+
+**Risks:** if the colour metafields are blank, use yellow with ink text.
+
+## Colour hero
+**File:** `sections/custom-color-hero.liquid`. **Scheme:** 2
+
+**Look:** full-width stage, 920px tall at 1440. A giant word sits behind a tilted product. Four shapes float around it and follow the pointer. Heading and button at bottom left, product picker and pause button at bottom right. On phones, the product sits above the text.
+
+**Settings:** `heading`, `heading_tag` (h1, h2), `button_label`, `button_link`, `autoplay` (checkbox), `speed` (range 3 to 8 seconds, step 1, default 4).
+
+**Blocks:** `slide`, up to 6
+- `product` (product), `image` (image_picker, falls back to the product image)
+- `word` (text), `word_size` (range 20 to 40, step 1, in vw)
+- `background_color`, `word_color`, `text_color` (color)
+- `shape_1` to `shape_4` (select)
+
+**Behaviour**
+- Changing slide opens the new colour as a circle from the centre, over 0.9s.
+- Autoplay stops when the visitor uses the picker, presses pause, prefers reduced motion or leaves the tab.
+- The first image loads eagerly with high priority. The others are lazy.
+
+**Risks**
+- Dawn makes the header logo an `<h1>` on the home page. The hero heading therefore defaults to `h2`, or the page would have two.
+- Long words overflow, so `word_size` is set per slide. "dewy" uses 36, "comfy" 30 and "fluffy" 32.
+
+## Marquee
+**File:** `sections/custom-marquee.liquid`. **Scheme:** 9
+
+**Look:** one line of moving text with flowers between the words. Used three times: tilted under the hero, straight and reversed on Home, straight on Product.
+
+**Settings:** `font` (display, body), `tilt` (range -3 to 3, step 0.5), `reverse` (checkbox), `speed` (range 10 to 60 seconds, step 2, default 26), `overlap_above` (checkbox).
+Padding defaults to 0 here. The strip has its own inner padding.
+
+**Blocks:** `item`: `text`, `shape` (select).
+
+**Notes:** the repeated copy is `aria-hidden`. No JavaScript.
+
+## Shelf slider
+**File:** `sections/custom-shelf-slider.liquid`. **Scheme:** 5. Scalloped top.
+
+**Look:** big heading, round arrow buttons, a row of product cards that runs off the right edge.
+
+**Settings:** `heading`, `heading_tag`, `collection` (collection), `limit` (range 4 to 12, step 1, default 8).
+
+**Behaviour:** CSS scroll-snap. Arrows scroll by one card and are disabled at each end. The row can be reached and scrolled by keyboard.
+
+**Reuse:** Product card.
+
+## Skin moods
+**File:** `sections/custom-skin-moods.liquid`. **Scheme:** 1
+
+**Look:** four coloured panels, each with a blinking character. The open panel grows to almost twice the width and shows a product tip. On phones, the panels stack.
+
+**Settings:** `heading`, `heading_tag`.
+
+**Blocks:** `mood`, up to 4: `character` (thirsty, shiny, sleepy, touchy), `title`, `text`, `product`, `background_color`, `text_color`.
+
+**Behaviour:** one panel open at a time, the first by default. Real buttons with `aria-expanded` and `aria-controls`.
+
+**Copy:** Thirsty > Barrier Cream. Shiny > Cloud Gel. Sleepy > Dew Serum. Touchy > Soft Reset.
+
+## Ingredient bubbles
+**File:** `sections/custom-ingredient-bubbles.liquid`. **Scheme:** 9. Scalloped top.
+
+**Look:** heading and detail card on the left, five wobbling bubbles on the right.
+
+**Settings:** `heading`, `heading_tag`, `text`, `ingredients` (metaobject_list, type `ingredient`, limit 5).
+
+**Behaviour:** choosing a bubble shows its card. All descriptions are in the page HTML from the start.
+
+**Risks**
+- The `ingredient` definition must exist in the store before this section is uploaded.
+- Bubble positions are designed for five items. Fewer items use the first positions.
+
+## Squish slider
+**File:** `sections/custom-squish-slider.liquid`. **Scheme:** 8. Scalloped top.
+
+**Look:** 16:9 before and after image with a smiley handle that rolls as it moves.
+
+**Settings:** `heading`, `heading_tag`, `text`, `image_before`, `image_after`, `label_before`, `label_after`, `start` (range 0 to 100, step 5, default 55).
+
+**Behaviour:** a real range input covers the image, so it works by touch, mouse and arrow keys.
+
+**Risks:** show texture only. No skin results, because the product isn't real.
+
+## FAQ
+**File:** `sections/custom-faq.liquid`. **Scheme:** 1
+
+**Look:** heading and smiley on the left, coloured question pills on the right.
+
+**Settings:** `heading`, `heading_tag`, `show_smiley`, `output_schema` (checkbox).
+
+**Blocks:** `question`: `question`, `answer` (richtext), `background_color`, `open` (checkbox).
+
+**Notes:** native `details` and `summary`, no JavaScript. `FAQPage` JSON-LD is printed only when `output_schema` is on, so two FAQ sections can't duplicate it.
+
+## Product stage
+**File:** `sections/custom-product-stage.liquid`. **Scheme:** 6
+
+**Look:** square gallery on the left with floating flowers and a spinning badge. The stage colour changes with each image. On the right: breadcrumb, very large title, text, chips, price, size, quantity, add to bag and accordions.
+
+**Settings:** `badge_text`, `show_sticky_bar`, `stage_color_1` to `stage_color_3` (color).
+
+**Blocks:** `text`, `chips`, `price`, `variant_picker`, `buy_buttons`, `accordion`, `@app`.
+
+**Behaviour**
+- Uses the real Shopify product form. The form still works if JavaScript fails.
+- Changing size updates the price, availability, image and URL.
+- Adding shows "In the bag!" for 1.3s with confetti, then updates the cart. Errors appear next to the button.
+- The sticky bar uses the same variant and quantity.
+
+**Risks**
+- This replaces Dawn's `main-product`, so it must also handle sold-out variants, compare-at prices and app blocks.
+- The product title is the page's only `h1`.
+- Use Shopify's product structured data once only.
+- The design doesn't show express checkout buttons. Decide when approving the schema.
+
+## Product steps
+**File:** `sections/custom-product-steps.liquid`. **Scheme:** 1
+
+**Look:** three coloured cards with animated drawings: Splash, Drip, Glow on.
+
+**Settings:** `heading`, `heading_tag`. **Content:** `product.metafields.custom.steps`.
+
+**Notes:** ordered list. The section is hidden if the metafield is empty.
+
+## Product ingredients
+**File:** `sections/custom-product-ingredients.liquid`. **Scheme:** 9. Scalloped top.
+
+**Look:** three coloured cards with a moving icon, name and one sentence.
+
+**Settings:** `heading`, `heading_tag`. **Content:** `product.metafields.custom.ingredients`. Hidden if empty.
+
+**Note:** the design's wording for each ingredient differs slightly between Home and Product. Both will use the one text saved in the metaobject.
+
+## Pairs with
+**File:** `sections/custom-pairs-with.liquid`. **Scheme:** 8. Scalloped top.
+
+**Look:** three product cards.
+
+**Settings:** `heading`, `heading_tag`. **Content:** `product.metafields.custom.pairs_with`, first 3. Hidden if empty.
+
+**Reuse:** Product card.
+
+## Header
+**File:** Dawn's `header.liquid`, styled in `css/layout.css`
+
+**Look:** white floating pill, 12px from the top, with an orange logo and a lime "Bag" button.
+
+**Risks**
+- "Bag 0" as a text button differs from Dawn's icon. Try CSS first. If that isn't enough, make a `custom-header` copy.
+- The design has no search or account link. Keep Dawn's search, because shoppers expect it.
+- The header overlaps the hero, so other templates need space at the top.
+
+## Footer and wordmark
+**Files:** Dawn's `footer.liquid`, styled in `css/layout.css`, plus `sections/custom-footer-wordmark.liquid` in the footer group. **Scheme:** 3
+
+**Look:** blue footer with email signup and two link lists. Below it, "navya" fills the width, each letter in its own colour. Letters jump on hover.
+
+**Wordmark settings:** `text`, `color_1` to `color_5`. The large text is decorative and `aria-hidden`.
+
+**Keep:** the line saying this is a concept store.
+
+## Cart drawer
+**File:** Dawn's cart drawer, styled in `css/layout.css`
+
+**Not designed.** Use white, ink text, pill buttons and 40px corners, plus a free-shipping bar at ₹999.
+
+**Setup:** set the cart type to "Drawer". Dawn's default is "Notification".
+
+**Risks:** design it on the canvas before building. The ₹999 limit should come from a theme setting, not the code.
+
+---
+
+## 4. Questions to settle
+
+| Question | Needed before |
+|---|---|
+| Is "Navya Skin" free to use as a brand name? | Making the store public |
+| Figma link | Publishing the case study |
+| Express checkout buttons: show or hide? | Product stage |
+| Cart drawer design | Cart drawer |
+
+## 5. Known limits
+
+- Dev stores always show a password page. Share the password next to the portfolio link.
+- The scroll-in effect works only in browsers that support scroll-driven animation. Elsewhere, the content simply shows.
+- Texts about ingredients are sample copy for a concept product.
