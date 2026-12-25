@@ -1,4 +1,4 @@
-/* Dawn's heading rules, moved here from assets/base.css without changes.
+/* Dawn's heading rules, moved here from assets/base.css.
    Dawn's file isn't in a CSS layer, so it would override our own heading styles. */
 
 h1,
@@ -100,4 +100,15 @@ h5,
   .h5 {
     font-size: calc(var(--font-heading-scale) * 1.3rem);
   }
+}
+
+/* Modak is too heavy to read at small sizes, so Dawn's small headings use the body font */
+h4,
+h5,
+.h4,
+.h5,
+.card__heading {
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0;
 }
