@@ -7,7 +7,7 @@
 
 The real theme files, templates and Dawn scripts were rendered on a local copy with the store's product data. Live metaobjects, metafields, menus, collections and articles were checked on the store itself with a temporary draft page.
 
-**Not tested yet:** the finished pages on the store, checkout, real emails from the forms, Safari and Firefox, a real screen reader, and Lighthouse. The store is behind a password, so these need a person.
+**Not tested yet:** the finished pages on the store, checkout, real emails from the forms, Safari and Firefox, a real screen reader, and Lighthouse on the published theme. The store is behind a password, so these need a person.
 
 ## Results
 
@@ -25,6 +25,16 @@ The real theme files, templates and Dawn scripts were rendered on a local copy w
 | Structured data | Valid JSON on every page |
 | Our CSS and JavaScript | About 9 KB compressed, plus 53 KB of fonts |
 | Shopify theme check | 0 errors. The warnings are about shared style classes and Dawn's own files |
+
+## Lighthouse (homepage)
+
+| Test | Mobile | Desktop |
+|---|---|---|
+| Store preview, 26 December, before the fixes | 56 | 54 |
+| Local copy, before the fixes | 78 | 94 |
+| Local copy, after the fixes | 83 | 100 |
+
+The store test also measured a Chrome extension (Google Translate) and Shopify's preview bar, so those scores are lower than real visitors would get. The local copy leaves out Shopify's own scripts, so its scores are higher. Test again on the published theme, in an incognito window.
 
 ## Found and fixed
 

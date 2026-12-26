@@ -215,6 +215,7 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 
 **Behaviour**
 - Changing slide opens the new colour as a circle from the centre, over 0.9s.
+- Autoplay starts after the visitor's first move, scroll, tap or key press. Changing by itself during loading lowered the speed score.
 - Autoplay stops when the visitor uses the picker or presses pause, and waits while the tab is hidden.
 - With reduced motion on, slides change only by hand, without animation.
 - Without JavaScript, the first slide, heading and button still show.

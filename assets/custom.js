@@ -34,12 +34,20 @@ if (!customElements.get('custom-color-hero')) {
         this.addEventListener('pointermove', (event) => this.onPointerMove(event), { signal });
         this.addEventListener('shopify:block:select', (event) => this.onBlockSelect(event), { signal });
 
-        // Bring in the other slides once the page has loaded, so the first image comes first
-        if (document.readyState === 'complete') {
-          this.start();
-        } else {
-          window.addEventListener('load', () => this.start(), { signal, once: true });
-        }
+        // The slides start changing after the visitor first moves, scrolls, taps or presses a key.
+        // Until then the other pictures aren't loaded and the page can finish loading undisturbed.
+        const firstAction = new AbortController();
+        signal.addEventListener('abort', () => firstAction.abort());
+        ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown'].forEach((name) => {
+          window.addEventListener(
+            name,
+            () => {
+              firstAction.abort();
+              this.start();
+            },
+            { signal: firstAction.signal, passive: true }
+          );
+        });
       }
 
       disconnectedCallback() {
@@ -117,6 +125,32 @@ if (!customElements.get('custom-color-hero')) {
       onBlockSelect(event) {
         this.setPlaying(false);
         this.goTo(this.slides.indexOf(event.target));
+      }
+    }
+  );
+}
+
+/* ===== custom-animation-saver ===== */
+// Pauses the animations in sections that are off the screen
+if (!customElements.get('custom-animation-saver')) {
+  customElements.define(
+    'custom-animation-saver',
+    class CustomAnimationSaver extends HTMLElement {
+      connectedCallback() {
+        this.observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => entry.target.classList.toggle('nv-off-screen', !entry.isIntersecting));
+          },
+          { rootMargin: '150px 0px' }
+        );
+        document.querySelectorAll('.shopify-section').forEach((section) => this.observer.observe(section));
+        this.onSectionLoad = (event) => this.observer.observe(event.target);
+        document.addEventListener('shopify:section:load', this.onSectionLoad);
+      }
+
+      disconnectedCallback() {
+        this.observer?.disconnect();
+        document.removeEventListener('shopify:section:load', this.onSectionLoad);
       }
     }
   );

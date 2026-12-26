@@ -35,6 +35,13 @@
   50% { border-radius: 44% 56% 58% 42% / 46% 42% 58% 54%; }
 }
 
+/* Set by custom-animation-saver. Saves battery and processor time. */
+.nv-off-screen *,
+.nv-off-screen *::before,
+.nv-off-screen *::after {
+  animation-play-state: paused !important;
+}
+
 /* Controls that do nothing without JavaScript. Dawn 16 has no class for this any more. */
 @media (scripting: none) {
   .no-js-hidden { display: none !important; }

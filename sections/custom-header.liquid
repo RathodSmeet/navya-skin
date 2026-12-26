@@ -8,7 +8,12 @@
 <custom-header class="nv-header">
   <div class="nv-header__pill color-{{ section.settings.color_scheme }} gradient {{ section.settings.custom_class | escape }}">
     <div class="nv-header__row">
-      <a class="nv-header__logo" href="{{ routes.root_url }}" aria-label="{{ 'custom.header.home' | t: name: shop.name | escape }}">
+      {%- comment -%} The spoken name starts with the words on the screen, so voice control can find the link {%- endcomment -%}
+      {%- assign logo_name = shop.name -%}
+      {%- if settings.logo == blank and section.settings.logo_text != blank -%}
+        {%- assign logo_name = section.settings.logo_text -%}
+      {%- endif -%}
+      <a class="nv-header__logo" href="{{ routes.root_url }}" aria-label="{{ 'custom.header.home' | t: name: logo_name | escape }}">
         {%- if settings.logo != blank -%}
 
           {%- assign logo_sizes = settings.logo_width | append: 'px' -%}
