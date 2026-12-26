@@ -42,5 +42,5 @@ The real theme files, templates and Dawn scripts were rendered on a local copy w
 ## Known limits
 
 - Dawn's password page has a title outside the page landmarks. This is minor, and it is Dawn's own file.
-- Collection pages show Availability and Price filters. Filtering by skin type or concern needs Shopify's free Search & Discovery app.
+- Collection pages show Availability and Price filters. The Search & Discovery app is installed. The Skin type and Concern filters are added inside the app (Filters > Add filter), because they can't be created from the theme. The theme's filter bar was tested locally with sample filters at 1440px, 900px and 390px.
 - The hero word is very large text, so its contrast is a design choice. It is decorative and hidden from screen readers.

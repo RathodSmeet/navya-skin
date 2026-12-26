@@ -1,5 +1,6 @@
 {%- comment -%}
-  Pairs with: up to three products from the product's "pairs_with" metafield. Hidden when it is empty.
+  Pairs with: up to three products. It uses the "Complementary products" chosen in the Search & Discovery app,
+  then the product's "pairs_with" metafield if none are chosen. Hidden when both are empty.
   Anywhere else, choose the products in the section settings.
 {%- endcomment -%}
 
@@ -9,7 +10,10 @@
   if heading_tag == 'h3'
     assign sub_tag = 'h4'
   endif
-  assign pairs = product.metafields.custom.pairs_with.value
+  assign pairs = product.metafields['shopify--discovery--product_recommendation'].complementary_products.value
+  if pairs == blank
+    assign pairs = product.metafields.custom.pairs_with.value
+  endif
   if section.settings.products != blank
     assign pairs = section.settings.products
   endif

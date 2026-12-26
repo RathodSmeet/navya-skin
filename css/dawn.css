@@ -85,6 +85,76 @@ body .nv-facets .facets__form .product-count {
   align-self: center;
 }
 
+/* Dawn's own margins here leave "Filter" higher than "Sort by" */
+@media screen and (min-width: 750px) {
+  body .nv-facets .facets__wrapper {
+    align-self: center;
+    row-gap: 8px;
+  }
+
+  body .nv-facets .facets__heading {
+    margin: 0 2rem 0 0;
+  }
+
+  body .nv-facets .facets__summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 0;
+  }
+
+  body .nv-facets .active-facets {
+    margin-top: 12px;
+  }
+}
+
+/* Two rows of filters: keep "Sort by" level with the first */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  body .nv-facets .facets__form,
+  body .nv-facets .facets__form :is(.facets__wrapper, .facet-filters, .product-count) {
+    align-self: start;
+    align-items: center;
+  }
+
+  body .nv-facets .facets__form :is(.facet-filters, .product-count) {
+    display: flex;
+    min-height: 44px;
+  }
+
+  body .nv-facets .facets__heading {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Tick boxes level with their labels */
+body .facet-checkbox,
+body .mobile-facets__label {
+  align-items: center;
+  min-height: 44px;
+}
+
+body .facet-checkbox .svg-wrapper {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+body .facets-layout-list--text input[type='checkbox'] {
+  top: calc(50% - 0.8rem);
+}
+
+body .mobile-facets__label .icon-checkmark {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+body .mobile-facets :is(.mobile-facets__summary, .mobile-facets__label, .mobile-facets__sort, .mobile-facets__sort select, .mobile-facets__close-button) {
+  color: rgb(var(--color-foreground));
+  font-size: 17px;
+  font-weight: 700;
+}
+
 body .nv-facets .select::after {
   box-shadow: none;
 }

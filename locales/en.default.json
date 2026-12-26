@@ -585,6 +585,7 @@
       "drop": "One smiling drop of the formula",
       "plant": "Aloe plant",
       "skin": "{{ types }} skin",
+      "all_skin": "All skin types",
       "quantity": "Quantity",
       "fewer": "One fewer {{ product }}",
       "more": "One more {{ product }}",

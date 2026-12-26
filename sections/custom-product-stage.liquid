@@ -213,7 +213,9 @@
                   {%- for benefit in fields.benefits.value -%}
                     <li>{{ benefit | escape }}</li>
                   {%- endfor -%}
-                  {%- if skin_types contains 'skin' -%}
+                  {%- if fields.skin_type.value.size >= 4 -%}
+                    <li>{{ 'custom.product.all_skin' | t }}</li>
+                  {%- elsif skin_types contains 'skin' -%}
                     <li>{{ skin_types | escape }}</li>
                   {%- elsif skin_types != blank -%}
                     <li>{{ 'custom.product.skin' | t: types: skin_types }}</li>

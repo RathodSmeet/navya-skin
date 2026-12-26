@@ -108,13 +108,13 @@ Dawn ships schemes 1 to 5. We change those and add 6 to 9.
 | `card_color` | Color | Card background |
 | `card_text_color` | Color | Card text (white on blue, otherwise ink) |
 | `flower_color` | Color | Shape behind the card image |
-| `skin_type` | Single line text (list) | Product chips, future filters |
-| `concern` | Single line text (list) | Future filters |
+| `skin_type` | Single line text (list) | Product chips and the "Skin type" filter. Use only Dry, Normal, Combination and Oily. All four show as "All skin types" on the product page. |
+| `concern` | Single line text (list) | "Concern" filter |
 | `benefits` | Single line text (list) | Product chips |
 | `ingredients` | Metaobject reference (list): `ingredient` | "What is in there?" |
 | `full_ingredients` | Multi-line text | Accordion |
 | `steps` | Metaobject reference (list): `routine_step` | "Three moves, done" |
-| `pairs_with` | Product reference (list) | "Bring a friend" |
+| `pairs_with` | Product reference (list) | "Bring a friend", when no complementary products are chosen in the app |
 
 Steps and ingredients belong to the product, not the section. Otherwise every product would show Dew Serum's content.
 
@@ -389,7 +389,7 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 
 **Look:** three product cards.
 
-**Settings:** `heading`, `heading_tag`. **Content:** `product.metafields.custom.pairs_with`, first 3. Hidden if empty.
+**Settings:** `heading`, `heading_tag`. **Content:** the complementary products chosen in the Search & Discovery app, or `product.metafields.custom.pairs_with` if none are chosen. First 3. Hidden if both are empty.
 
 **Reuse:** Product card.
 
