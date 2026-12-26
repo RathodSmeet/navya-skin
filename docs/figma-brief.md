@@ -406,6 +406,7 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 
 **Build notes**
 - Built as `sections/custom-header.liquid` instead of styling Dawn's header, because the markup differs too much.
+- The account icon starts as a link to the account page. After the visitor's first action, Shopify's account menu replaces it. This keeps Shopify's login scripts out of the page load.
 - On desktop, the dropdown opens when the mouse is over it, on request. Keyboard, touch and no-JavaScript visitors press to open it.
 - "Shop" opens a list of collections. Search and account were added. The design has neither.
 - The mobile menu starts below 990px.
@@ -417,7 +418,7 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 
 **Wordmark settings:** `text`, `color_1` to `color_5`. The large text is decorative and `aria-hidden`.
 
-**Small print:** copyright with the current year, and "This store is designed and developed by Siddheshwar Infotech." Policy links are off and can be turned on in the section settings.
+**Small print:** copyright with the current year, and "This store is designed and developed by Smeet Rathod." Policy links are off and can be turned on in the section settings.
 
 **Build notes**
 - Built as one section, `sections/custom-footer.liquid`. A country picker was added. The picker shows only when the store sells to more than one country.

@@ -1,6 +1,64 @@
 /* Navya Skin: all theme JavaScript written for this project.
    Each section adds one custom element below, under its own heading. */
 
+/* ===== shared ===== */
+// Runs the callback once, when the visitor first moves, scrolls, taps or presses a key.
+// Work that waits for this doesn't slow the page down while it loads.
+function onFirstAction(callback, signal) {
+  const waiting = new AbortController();
+  signal.addEventListener('abort', () => waiting.abort());
+  ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown'].forEach((name) => {
+    window.addEventListener(
+      name,
+      (event) => {
+        // Browsers send a move of their own while a page loads, with no distance in it
+        if (name === 'pointermove' && event.movementX === 0 && event.movementY === 0) {
+          return;
+        }
+        waiting.abort();
+        callback(event);
+      },
+      { signal: waiting.signal, passive: true }
+    );
+  });
+}
+
+/* ===== custom-account ===== */
+// The account icon starts as a plain link. Shopify's account menu, which loads a lot of scripts, replaces it later.
+if (!customElements.get('custom-account')) {
+  customElements.define(
+    'custom-account',
+    class CustomAccount extends HTMLElement {
+      connectedCallback() {
+        this.controller = new AbortController();
+        onFirstAction((event) => this.load(event), this.controller.signal);
+      }
+
+      disconnectedCallback() {
+        this.controller?.abort();
+      }
+
+      async load(event) {
+        // The first action is a tap on the icon itself: let the link open the account page
+        if (event.target instanceof Node && this.contains(event.target) && event.type !== 'pointermove') {
+          return;
+        }
+        const template = this.querySelector('template');
+        await customElements.whenDefined('shopify-account');
+        const link = this.querySelector('a');
+        if (!template || !link || !this.isConnected) {
+          return;
+        }
+        const hadFocus = link === document.activeElement;
+        link.replaceWith(template.content.cloneNode(true));
+        if (hadFocus) {
+          this.querySelector('shopify-account')?.focus();
+        }
+      }
+    }
+  );
+}
+
 /* ===== custom-color-hero ===== */
 if (!customElements.get('custom-color-hero')) {
   customElements.define(
@@ -36,18 +94,7 @@ if (!customElements.get('custom-color-hero')) {
 
         // The slides start changing after the visitor first moves, scrolls, taps or presses a key.
         // Until then the other pictures aren't loaded and the page can finish loading undisturbed.
-        const firstAction = new AbortController();
-        signal.addEventListener('abort', () => firstAction.abort());
-        ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown'].forEach((name) => {
-          window.addEventListener(
-            name,
-            () => {
-              firstAction.abort();
-              this.start();
-            },
-            { signal: firstAction.signal, passive: true }
-          );
-        });
+        onFirstAction(() => this.start(), signal);
       }
 
       disconnectedCallback() {

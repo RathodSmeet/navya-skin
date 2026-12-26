@@ -31,6 +31,7 @@ The real theme files, templates and Dawn scripts were rendered on a local copy w
 | Test | Mobile | Desktop |
 |---|---|---|
 | Store preview, 26 December, before the fixes | 56 | 54 |
+| Store preview, 26 December, after the hero and animation fixes | 66 | 77 |
 | Local copy, before the fixes | 78 | 94 |
 | Local copy, after the fixes | 83 | 100 |
 

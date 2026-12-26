@@ -1,7 +1,7 @@
 # Project: Navya Skin
 
 Concept Shopify store, built as a portfolio project. Dawn fork (checked against Dawn 16.2.0), Online Store 2.0, Tailwind CSS v4.
-Nothing in the store is for sale. The About and Help pages say so. The footer shows only the copyright and "This store is designed and developed by Siddheshwar Infotech."
+Nothing in the store is for sale. The About and Help pages say so. The footer shows only the copyright and "This store is designed and developed by Smeet Rathod."
 
 ## Source of truth
 

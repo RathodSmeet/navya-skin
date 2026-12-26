@@ -52,10 +52,19 @@
         {%- endif -%}
 
         {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
-          <shopify-account menu="{{ settings.customer_account_menu | default: 'customer-account-main-menu' }}" class="header__icon header__icon--account link nv-header__account">
-            <span slot="signed-out-avatar" class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
-            <span slot="signed-out-avatar" class="visually-hidden">{{ 'customer.log_in' | t }}</span>
-          </shopify-account>
+          {%- comment -%} A plain link first. custom-account in custom.js swaps in Shopify's account menu after the visitor's first action. {%- endcomment -%}
+          <custom-account class="nv-header__account">
+            <a class="header__icon header__icon--account link" href="{{ routes.account_url }}">
+              <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+              <span class="visually-hidden">{%- if customer -%}{{ 'customer.account.title' | t }}{%- else -%}{{ 'customer.log_in' | t }}{%- endif -%}</span>
+            </a>
+            <template>
+              <shopify-account menu="{{ settings.customer_account_menu | default: 'customer-account-main-menu' }}" class="header__icon header__icon--account link">
+                <span slot="signed-out-avatar" class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+                <span slot="signed-out-avatar" class="visually-hidden">{{ 'customer.log_in' | t }}</span>
+              </shopify-account>
+            </template>
+          </custom-account>
         {%- endif -%}
 
         {%- for block in section.blocks -%}
@@ -257,6 +266,10 @@
     height: 48px;
     border-radius: var(--radius-pill);
     color: rgb(var(--color-foreground));
+  }
+
+  .nv-header__account {
+    display: contents;
   }
 
   .nv-header__bag {
