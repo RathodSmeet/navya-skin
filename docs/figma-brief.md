@@ -405,6 +405,7 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 
 **Build notes**
 - Built as `sections/custom-header.liquid` instead of styling Dawn's header, because the markup differs too much.
+- On desktop, the dropdown opens when the mouse is over it, on request. Keyboard, touch and no-JavaScript visitors press to open it.
 - "Shop" opens a list of collections. Search and account were added. The design has neither.
 - The mobile menu starts below 990px.
 

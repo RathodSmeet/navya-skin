@@ -282,12 +282,60 @@ if (!customElements.get('custom-header')) {
           },
           { signal }
         );
+        this.querySelectorAll('.nv-header__more').forEach((details) => this.openOnHover(details, signal));
         this.addEventListener('keyup', (event) => this.onKeyup(event), { signal });
+        document.addEventListener('keyup', (event) => event.key === 'Escape' && this.closeSubmenus(), { signal });
         document.addEventListener('click', (event) => this.onOutsideClick(event), { signal });
       }
 
       disconnectedCallback() {
         this.controller?.abort();
+        clearTimeout(this.closeTimer);
+      }
+
+      // Mouse only. Touch and keyboard keep the normal press to open and close.
+      openOnHover(details, signal) {
+        details.addEventListener(
+          'pointerenter',
+          (event) => {
+            if (event.pointerType !== 'mouse') {
+              return;
+            }
+            clearTimeout(this.closeTimer);
+            if (!details.open) {
+              this.closeSubmenus();
+              details.open = true;
+              this.hoveredMenu = details;
+            }
+          },
+          { signal }
+        );
+        details.addEventListener(
+          'pointerleave',
+          (event) => {
+            if (event.pointerType !== 'mouse' || this.hoveredMenu !== details) {
+              return;
+            }
+            clearTimeout(this.closeTimer);
+            this.closeTimer = setTimeout(() => {
+              // Someone is moving through the links with the keyboard
+              if (!details.querySelector('.nv-header__sub :focus-visible')) {
+                this.closeSubmenus();
+              }
+            }, 200);
+          },
+          { signal }
+        );
+        // A mouse click on the title would close the menu that hovering has just opened. A key press has detail 0.
+        details.querySelector('summary')?.addEventListener(
+          'click',
+          (event) => {
+            if (this.hoveredMenu === details && details.open && event.detail > 0) {
+              event.preventDefault();
+            }
+          },
+          { signal }
+        );
       }
 
       setOpen(isOpen) {
@@ -296,6 +344,8 @@ if (!customElements.get('custom-header')) {
       }
 
       closeSubmenus() {
+        clearTimeout(this.closeTimer);
+        this.hoveredMenu = null;
         this.querySelectorAll('.nv-header__more[open]').forEach((details) => details.removeAttribute('open'));
       }
 

@@ -215,6 +215,29 @@
     padding: 14px 26px;
   }
 
+  /* Fills the gap under the title, so the menu stays open while the mouse moves down to it */
+  .nv-header__sub::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: 16px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nv-header__more[open] > .nv-header__sub {
+      animation: nv-menu-down 0.25s var(--ease-bounce);
+    }
+  }
+
+  @keyframes nv-menu-down {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
+
   .nv-header__actions {
     display: flex;
     align-items: center;
