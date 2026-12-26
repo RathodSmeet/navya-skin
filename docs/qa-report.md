@@ -36,6 +36,8 @@ The real theme files, templates and Dawn scripts were rendered on a local copy w
 6. Barrier Cream's stage had the same colour as the page.
 7. Dew Serum would have shown two of its pictures twice.
 8. A grey block appeared under the header when search was open.
+9. Flowers sat behind the titles on Journal cards.
+10. After the first upload, Shopify refused the 404 and contact templates, because two padding values were above their limits (170 of 150, and 120 of 100).
 
 ## Known limits
 
