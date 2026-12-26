@@ -192,13 +192,15 @@
     }
   }
 
+  /* With animations turned off on the device, the strip waits for a visitor to press Play */
   @media (prefers-reduced-motion: reduce) {
-    .nv-marquee__track {
-      animation: none;
+    .nv-marquee:not(.is-playing) .nv-marquee__track {
+      animation-play-state: paused;
     }
 
     .nv-marquee__toggle {
-      display: none;
+      opacity: 1;
+      pointer-events: auto;
     }
   }
 {% endstylesheet %}

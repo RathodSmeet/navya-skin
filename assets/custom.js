@@ -129,15 +129,21 @@ if (!customElements.get('custom-marquee')) {
     class CustomMarquee extends HTMLElement {
       connectedCallback() {
         this.toggle = this.querySelector('.nv-marquee__toggle');
-        this.onToggle = () => {
-          const paused = this.classList.toggle('is-paused');
-          this.toggle.textContent = paused ? this.toggle.dataset.playLabel : this.toggle.dataset.pauseLabel;
-        };
+        this.onToggle = () => this.setPlaying(this.classList.contains('is-paused'));
         this.toggle?.addEventListener('click', this.onToggle);
+        this.setPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       }
 
       disconnectedCallback() {
         this.toggle?.removeEventListener('click', this.onToggle);
+      }
+
+      setPlaying(isPlaying) {
+        this.classList.toggle('is-playing', isPlaying);
+        this.classList.toggle('is-paused', !isPlaying);
+        if (this.toggle) {
+          this.toggle.textContent = isPlaying ? this.toggle.dataset.pauseLabel : this.toggle.dataset.playLabel;
+        }
       }
     }
   );

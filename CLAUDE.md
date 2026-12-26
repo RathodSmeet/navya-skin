@@ -1,7 +1,7 @@
 # Project: Navya Skin
 
 Concept Shopify store, built as a portfolio project. Dawn fork (checked against Dawn 16.2.0), Online Store 2.0, Tailwind CSS v4.
-Nothing in the store is for sale. Keep the "concept store" line in the footer.
+Nothing in the store is for sale. The About and Help pages say so. The footer shows only the copyright and "This store is designed and developed by Siddheshwar Infotech."
 
 ## Source of truth
 
@@ -101,7 +101,7 @@ If step 5 can't be done, say so and leave the section marked `pending`.
 ## Motion rules
 
 - Everything stops under `prefers-reduced-motion: reduce`, including timers.
-- The hero has a pause button.
+- The hero has a pause button. The marquee has one too: with animations turned off on the device, it starts still and shows a Play button.
 - Animate only `transform`, `translate`, `opacity` and `clip-path`. Small exceptions: the bubble `border-radius` and the mood panels' `flex-grow`.
 - Content is fully visible without JavaScript. Nothing waits for an animation to appear.
 

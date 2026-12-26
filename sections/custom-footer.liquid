@@ -71,7 +71,12 @@
       </div>
 
       <div class="nv-footer__bottom">
-        <p class="nv-footer__note">{{ section.settings.note | escape }}</p>
+        <p class="nv-footer__note">
+          © {{ 'now' | date: '%Y' }} {{ section.settings.copyright_name | default: shop.name | escape }}
+          {%- if section.settings.credit != blank -%}
+            <span class="nv-footer__credit">{{ section.settings.credit | escape }}</span>
+          {%- endif -%}
+        </p>
         {%- if section.settings.show_policies and shop.policies.size > 0 -%}
           <ul class="nv-footer__policies" role="list">
             {%- for policy in shop.policies -%}
@@ -206,6 +211,10 @@
     letter-spacing: 0;
   }
 
+  .nv-footer__credit {
+    display: block;
+  }
+
   .nv-footer__policies {
     display: flex;
     flex-wrap: wrap;
@@ -284,15 +293,22 @@
     },
     {
       "type": "text",
-      "id": "note",
-      "label": "Note",
-      "default": "Navya Skin is a concept store designed and built as a portfolio project. Nothing here is for sale."
+      "id": "copyright_name",
+      "label": "Name after the copyright sign",
+      "info": "The year updates by itself. Leave empty to use the store name.",
+      "default": "Navya Skin"
+    },
+    {
+      "type": "text",
+      "id": "credit",
+      "label": "Credit line",
+      "default": "This store is designed and developed by Siddheshwar Infotech."
     },
     {
       "type": "checkbox",
       "id": "show_policies",
       "label": "Show policy links",
-      "default": true
+      "default": false
     },
     {
       "type": "checkbox",

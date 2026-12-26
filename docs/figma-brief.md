@@ -415,10 +415,10 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 
 **Wordmark settings:** `text`, `color_1` to `color_5`. The large text is decorative and `aria-hidden`.
 
-**Keep:** the line saying this is a concept store.
+**Small print:** copyright with the current year, and "This store is designed and developed by Siddheshwar Infotech." Policy links are off and can be turned on in the section settings.
 
 **Build notes**
-- Built as one section, `sections/custom-footer.liquid`. Policy links and a country picker were added. The picker shows only when the store sells to more than one country.
+- Built as one section, `sections/custom-footer.liquid`. A country picker was added. The picker shows only when the store sells to more than one country.
 
 ## Cart drawer
 **File:** Dawn's cart drawer, styled in `css/layout.css`

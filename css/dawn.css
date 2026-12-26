@@ -79,6 +79,12 @@ body .nv-facets :is(.facets__summary, .facet-filters__label, .facet-filters__sor
   letter-spacing: 0;
 }
 
+body .nv-facets .facets__form,
+body .nv-facets .facets__form .product-count {
+  align-items: center;
+  align-self: center;
+}
+
 body .nv-facets .select::after {
   box-shadow: none;
 }

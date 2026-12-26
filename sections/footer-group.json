@@ -27,8 +27,9 @@
       "settings": {
         "show_newsletter": true,
         "newsletter_heading": "Get the good mail",
-        "note": "Navya Skin is a concept store designed and built as a portfolio project. Nothing here is for sale.",
-        "show_policies": true,
+        "copyright_name": "Navya Skin",
+        "credit": "This store is designed and developed by Siddheshwar Infotech.",
+        "show_policies": false,
         "show_country": true,
         "wordmark": "navya",
         "letter_1": "#FF7BB5",
