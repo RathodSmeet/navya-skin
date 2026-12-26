@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "color_hero": {
@@ -9,9 +18,9 @@
             "product": "dew-serum",
             "word": "dewy",
             "word_size": 36,
-            "background_color": "#FF7BB5",
-            "word_color": "#FFC928",
-            "text_color": "#1E0A3C",
+            "background_color": "#ff7bb5",
+            "word_color": "#ffc928",
+            "text_color": "#1e0a3c",
             "shape_1": "flower-white",
             "shape_2": "drop-blue",
             "shape_3": "star-lime",
@@ -24,9 +33,9 @@
             "product": "soft-reset",
             "word": "fresh",
             "word_size": 36,
-            "background_color": "#4B3BFF",
-            "word_color": "#B7F34A",
-            "text_color": "#FFFFFF",
+            "background_color": "#4b3bff",
+            "word_color": "#b7f34a",
+            "text_color": "#ffffff",
             "shape_1": "flower-yellow",
             "shape_2": "star-white",
             "shape_3": "drop-sky",
@@ -39,9 +48,9 @@
             "product": "barrier-cream",
             "word": "comfy",
             "word_size": 30,
-            "background_color": "#FFC928",
-            "word_color": "#FF5A1F",
-            "text_color": "#1E0A3C",
+            "background_color": "#ffc928",
+            "word_color": "#ff5a1f",
+            "text_color": "#1e0a3c",
             "shape_1": "flower-pink",
             "shape_2": "star-white",
             "shape_3": "flower-white",
@@ -54,9 +63,9 @@
             "product": "cloud-gel",
             "word": "fluffy",
             "word_size": 32,
-            "background_color": "#6FD3FF",
-            "word_color": "#FFFFFF",
-            "text_color": "#1E0A3C",
+            "background_color": "#6fd3ff",
+            "word_color": "#ffffff",
+            "text_color": "#1e0a3c",
             "shape_1": "flower-orange",
             "shape_2": "star-yellow",
             "shape_3": "drop-blue",
@@ -69,9 +78,9 @@
             "product": "oat-milk-wash",
             "word": "milky",
             "word_size": 36,
-            "background_color": "#B7F34A",
-            "word_color": "#FF7BB5",
-            "text_color": "#1E0A3C",
+            "background_color": "#b7f34a",
+            "word_color": "#ff7bb5",
+            "text_color": "#1e0a3c",
             "shape_1": "flower-blue",
             "shape_2": "drop-white",
             "shape_3": "star-orange",
@@ -142,11 +151,11 @@
       "settings": {
         "font": "display",
         "speed": 26,
-        "reverse": false,
+        "reverse": true,
         "tilt": -1.5,
         "overlap_above": true,
         "color_scheme": "scheme-9",
-        "word_color": "#B7F34A",
+        "word_color": "#b7f34a",
         "padding_top": 0,
         "padding_bottom": 0,
         "padding_top_mobile": 0,
@@ -165,8 +174,8 @@
             "text": "Feels tight and dry by noon.",
             "product": "barrier-cream",
             "link_label": "",
-            "background_color": "#4B3BFF",
-            "text_color": "#FFFFFF"
+            "background_color": "#4b3bff",
+            "text_color": "#ffffff"
           }
         },
         "mood_shiny": {
@@ -177,8 +186,8 @@
             "text": "Glowing. A bit too much.",
             "product": "cloud-gel",
             "link_label": "",
-            "background_color": "#FF5A1F",
-            "text_color": "#1E0A3C"
+            "background_color": "#ff5a1f",
+            "text_color": "#1e0a3c"
           }
         },
         "mood_sleepy": {
@@ -189,8 +198,8 @@
             "text": "Dull, flat, needs a wake-up.",
             "product": "dew-serum",
             "link_label": "",
-            "background_color": "#B7F34A",
-            "text_color": "#1E0A3C"
+            "background_color": "#b7f34a",
+            "text_color": "#1e0a3c"
           }
         },
         "mood_touchy": {
@@ -201,8 +210,8 @@
             "text": "Reacts to everything.",
             "product": "soft-reset",
             "link_label": "",
-            "background_color": "#FFC928",
-            "text_color": "#1E0A3C"
+            "background_color": "#ffc928",
+            "text_color": "#1e0a3c"
           }
         }
       },
@@ -215,14 +224,14 @@
       "settings": {
         "heading": "How is your skin feeling?",
         "heading_tag": "h2",
-        "heading_color": "#4B3BFF",
+        "anchor": "moods",
+        "heading_color": "#4b3bff",
         "color_scheme": "scheme-1",
         "padding_top": 130,
         "padding_bottom": 130,
         "padding_top_mobile": 70,
         "padding_bottom_mobile": 70,
-        "custom_class": "",
-        "anchor": "moods"
+        "custom_class": ""
       }
     },
     "shelf_slider": {
@@ -235,7 +244,7 @@
         "show_view_all": false,
         "color_scheme": "scheme-5",
         "show_scallop": true,
-        "scallop_color": "#FFFFFF",
+        "scallop_color": "#ffffff",
         "padding_top": 90,
         "padding_bottom": 130,
         "padding_top_mobile": 50,
@@ -257,14 +266,15 @@
           "ceramides"
         ],
         "anchor": "ingredients",
-        "heading_color": "#FF7BB5",
+        "heading_color": "#ff7bb5",
         "color_scheme": "scheme-9",
         "show_scallop": true,
-        "scallop_color": "#FF5A1F",
+        "scallop_color": "#ff5a1f",
         "padding_top": 90,
         "padding_bottom": 130,
         "padding_top_mobile": 50,
-        "padding_bottom_mobile": 70
+        "padding_bottom_mobile": 70,
+        "custom_class": ""
       }
     },
     "squish": {
@@ -276,13 +286,15 @@
         "label_before": "Squished on",
         "label_after": "Rubbed in",
         "start": 55,
+        "anchor": "",
         "color_scheme": "scheme-8",
         "show_scallop": true,
-        "scallop_color": "#1E0A3C",
+        "scallop_color": "#1e0a3c",
         "padding_top": 90,
         "padding_bottom": 130,
         "padding_top_mobile": 50,
-        "padding_bottom_mobile": 70
+        "padding_bottom_mobile": 70,
+        "custom_class": ""
       }
     },
     "marquee_facts": {
@@ -322,10 +334,12 @@
         "tilt": 0,
         "overlap_above": false,
         "color_scheme": "scheme-4",
+        "word_color": "",
         "padding_top": 0,
         "padding_bottom": 0,
         "padding_top_mobile": 0,
-        "padding_bottom_mobile": 0
+        "padding_bottom_mobile": 0,
+        "custom_class": ""
       }
     },
     "faq": {
@@ -336,7 +350,7 @@
           "settings": {
             "question": "What order do they go in?",
             "answer": "<p>Thinnest to thickest: cleanser, then serum, then gel or cream.</p>",
-            "background_color": "#FF7BB5",
+            "background_color": "#ff7bb5",
             "open": true
           }
         },
@@ -345,7 +359,7 @@
           "settings": {
             "question": "Is there added fragrance?",
             "answer": "<p>Nope. None in the whole range.</p>",
-            "background_color": "#6FD3FF",
+            "background_color": "#6fd3ff",
             "open": false
           }
         },
@@ -354,7 +368,7 @@
           "settings": {
             "question": "Should I patch test?",
             "answer": "<p>Always. Try a little on your inner arm and wait a day before it goes on your face.</p>",
-            "background_color": "#B7F34A",
+            "background_color": "#b7f34a",
             "open": false
           }
         },
@@ -363,7 +377,7 @@
           "settings": {
             "question": "What does shipping cost?",
             "answer": "<p>Free over ₹999. Below that, the cost shows at checkout.</p>",
-            "background_color": "#C9A6FF",
+            "background_color": "#c9a6ff",
             "open": false
           }
         }
@@ -380,12 +394,13 @@
         "show_smiley": true,
         "output_schema": true,
         "anchor": "faq",
-        "heading_color": "#FF5A1F",
+        "heading_color": "#ff5a1f",
         "color_scheme": "scheme-1",
         "padding_top": 130,
         "padding_bottom": 130,
         "padding_top_mobile": 70,
-        "padding_bottom_mobile": 70
+        "padding_bottom_mobile": 70,
+        "custom_class": ""
       }
     }
   },
