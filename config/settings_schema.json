@@ -16,6 +16,13 @@
         "label": "Free shipping from",
         "info": "In the store's own currency. Used by the bar in the bag. Leave empty to hide the bar. Set the real shipping rate under Settings > Shipping and delivery.",
         "default": 999
+      },
+      {
+        "type": "checkbox",
+        "id": "custom_cursor",
+        "label": "Use the drop cursor",
+        "info": "A serum drop that smiles over links and buttons. Only for a mouse or trackpad. It replaces a visitor's own cursor size and colour.",
+        "default": true
       }
     ]
   },

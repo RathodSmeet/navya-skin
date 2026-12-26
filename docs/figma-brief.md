@@ -447,3 +447,10 @@ Sections with a scalloped top edge also have `show_scallop` (checkbox) and `scal
 - Dev stores always show a password page. Share the password next to the portfolio link.
 - The scroll-in effect works only in browsers that support scroll-driven animation. Elsewhere, the content simply shows.
 - Texts about ingredients are sample copy for a concept product.
+
+## Drop cursor
+
+**Files:** `snippets/custom-cursor.liquid`, `assets/custom-cursor-drop.png`, `assets/custom-cursor-smile.png`, and a `-2x` version of each. **Status:** built.
+A deviation from the design: added on request. The mouse pointer is an orange serum drop, and a pink smiling drop over anything clickable. The click point is the tip of the drop.
+**Setting:** Theme settings > Navya Skin > "Use the drop cursor" (`custom_cursor`, on by default).
+CSS only. Not used on touch screens or in high contrast mode. Text fields, the squish slider, picture zoom and switched-off buttons keep their usual cursors.

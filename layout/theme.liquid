@@ -280,6 +280,7 @@
     {% endstyle %}
 
     {% render 'custom-fonts' %}
+    {% render 'custom-cursor' %}
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {{ 'application.css' | asset_url | stylesheet_tag }}
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">

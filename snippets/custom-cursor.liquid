@@ -1,0 +1,33 @@
+{% doc %}
+  The brand mouse pointer: a serum drop that smiles over anything clickable.
+  Real CSS cursors, so there is no script and no lag. Only for a mouse or trackpad, and never in high contrast mode.
+  The theme keeps its text, resize, zoom and "not allowed" cursors.
+  Switched on and off in Theme settings > Navya Skin. Rendered once in each layout, before our stylesheet.
+
+  @example
+  {% render 'custom-cursor' %}
+{% enddoc %}
+
+{%- if settings.custom_cursor -%}
+  {%- liquid
+    assign drop = 'custom-cursor-drop.png' | asset_url
+    assign drop_2x = 'custom-cursor-drop-2x.png' | asset_url
+    assign smile = 'custom-cursor-smile.png' | asset_url
+    assign smile_2x = 'custom-cursor-smile-2x.png' | asset_url
+  -%}
+  {% style %}
+    @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+      html,
+      body :is(button, [role='button'], a, label):is([aria-disabled='true'], .disabled):not(.nv-button),
+      body label.disabled :is(input, span) {
+        cursor: url('{{ drop }}') 2 2, auto;
+        cursor: image-set(url('{{ drop }}') 1x, url('{{ drop_2x }}') 2x) 2 2, auto;
+      }
+
+      body :is(a[href], button, summary, select, label[for], [role='button'], [type='submit'], [type='button'], [type='checkbox'], [type='radio'], shopify-account, .active-facets__button-inner, .modal__toggle-open):not(:disabled, [aria-disabled='true'], .disabled, .product__media-toggle) {
+        cursor: url('{{ smile }}') 2 2, pointer;
+        cursor: image-set(url('{{ smile }}') 1x, url('{{ smile_2x }}') 2x) 2 2, pointer;
+      }
+    }
+  {% endstyle %}
+{%- endif -%}
