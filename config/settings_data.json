@@ -2,6 +2,7 @@
   "current": {
     "free_shipping_amount": 999,
     "logo_width": 90,
+    "favicon": "shopify://shop_images/navya-favicon.png",
     "customer_account_menu": "customer-account-main-menu",
     "color_schemes": {
       "scheme-1": {
